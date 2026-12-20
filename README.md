@@ -25,31 +25,31 @@ cd ContextViz
 conda create -n contextviz python=3.13 pip -y
 conda activate contextviz
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -X utf8 agent.py --open
+python -m pip install -r requirements/base.txt
+python -X utf8 src/agent.py --open
 ```
 
-浏览器会打开 `http://127.0.0.1:8765/`。保持终端开启，按 `Ctrl+C` 停止服务。在激活 `contextviz` 环境后双击 `启动 ContextViz.cmd`，脚本也会使用当前 Conda 环境。
+浏览器会打开 `http://127.0.0.1:8765/`。保持终端开启，按 `Ctrl+C` 停止服务。在激活 `contextviz` 环境后双击 `scripts/windows/启动 ContextViz.cmd`，脚本也会使用当前 Conda 环境。
 
-macOS 或 Linux 使用相同的 Conda 创建、激活和安装命令，再运行 `python -X utf8 agent.py --open`。查看核心子项目的独立命令时，先按这里激活 `contextviz` 环境。
+macOS 或 Linux 使用相同的 Conda 创建、激活和安装命令，再运行 `python -X utf8 src/agent.py --open`。查看核心子项目的独立命令时，先按这里激活 `contextviz` 环境。
 
-静态示例可以直接用浏览器打开 `context-map/context-map/开始体验.html`。
+静态示例可以直接用浏览器打开 `src/context_map/开始体验.html`。
 
 ## MacBERT 权重
 
-仓库用 Git LFS 保存训练后的 MacBERT 权重。安装 Git LFS 后克隆通常会自动下载模型文件。如果克隆后 `research/macbert/model.safetensors` 只有一个小文本文件，可在仓库根目录运行：
+仓库用 Git LFS 保存训练后的 MacBERT 权重。安装 Git LFS 后克隆通常会自动下载模型文件。如果克隆后 `src/research/macbert/model.safetensors` 只有一个小文本文件，可在仓库根目录运行：
 
 ```powershell
 git lfs install
 git lfs pull
 ```
 
-先在已激活的 Conda 环境中安装研究依赖，再运行 `启动 MacBERT.cmd`，或在仓库根目录启动工作台：
+先在已激活的 Conda 环境中安装研究依赖，再运行 `scripts/windows/启动 MacBERT.cmd`，或在仓库根目录启动工作台：
 
 ```powershell
-python -m pip install -r requirements-research.txt
+python -m pip install -r requirements/research.txt
 $env:CONTEXTVIZ_CLASSIFIER = 'macbert'
-python -X utf8 agent.py --open
+python -X utf8 src/agent.py --open
 ```
 
 要重新训练模型，请先安装研究依赖，再按“研究脚本与测试”中的说明下载基座模型并运行训练脚本。
@@ -62,7 +62,7 @@ python -X utf8 agent.py --open
 $env:CONTEXTVIZ_BASE = 'https://api.openai.com/v1'
 $env:CONTEXTVIZ_MODEL = '替换为支持图片输入的模型名'
 $env:CONTEXTVIZ_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'API Key' -AsSecureString)).Password
-python -X utf8 agent.py --open
+python -X utf8 src/agent.py --open
 ```
 
 使用结束后可清除当前 PowerShell 会话中的值：
@@ -76,22 +76,22 @@ API 模式会将问题、检索出的部分上下文或待检查图像发送到�
 交大服务入口会在终端中通过隐藏输入读取密钥，并在本次进程结束时失效：
 
 ```powershell
-python -X utf8 sjtu.py
+python -X utf8 src/sjtu.py
 ```
 
 此入口需要校园网或学校 VPN，以及有效的服务授权。普通离线演示无需此服务。
 
 ## 浏览器扩展
 
-在 Edge 或 Chrome 的扩展管理页开启开发人员模式，选择“加载解压缩的扩展”，然后选择仓库中的 `extension` 文件夹。启动本地工作台后，可在支持的聊天页面中选择已加载的消息并导入工作台。网页结构变更时可使用工作台的粘贴导入。
+在 Edge 或 Chrome 的扩展管理页开启开发人员模式，选择“加载解压缩的扩展”，然后选择仓库中的 `src/extension` 文件夹。启动本地工作台后，可在支持的聊天页面中选择已加载的消息并导入工作台。网页结构变更时可使用工作台的粘贴导入。
 
 ## 研究脚本与测试
 
 基础回归测试需要已安装的工作台依赖：
 
 ```powershell
-python -X utf8 test_agent.py
-Push-Location context-map/context-map
+python -X utf8 tests/test_agent.py
+Push-Location src/context_map
 python -X utf8 -m unittest discover -s tests -v
 Pop-Location
 ```
@@ -99,38 +99,37 @@ Pop-Location
 浏览器工作流测试需要已安装 Microsoft Edge 和 Playwright：
 
 ```powershell
-python -m pip install -r requirements-browser-tests.txt
-python -X utf8 check_ui.py
+python -m pip install -r requirements/browser-tests.txt
+python -X utf8 tests/check_ui.py
 ```
 
-盲标与研究页面测试运行 `python -X utf8 research/check_study.py`。交大 API 验证脚本 `check_sjtu.py` 会发出真实 API 请求并消耗额度，只有在配置有效密钥且确实需要验证服务时再运行。
+盲标与研究页面测试运行 `python -X utf8 src/research/check_study.py`。交大 API 验证脚本 `tests/check_sjtu.py` 会发出真实 API 请求并消耗额度，只有在配置有效密钥且确实需要验证服务时再运行。
 
 训练或运行研究脚本前安装额外依赖：
 
 ```powershell
-python -m pip install -r requirements-research.txt
+python -m pip install -r requirements/research.txt
 ```
 
 复现 MacBERT 训练：
 
 ```powershell
-python -X utf8 research/get_macbert.py
-python -X utf8 research/macbert_train.py research/pretrained --output research/macbert
+python -X utf8 src/research/get_macbert.py
+python -X utf8 src/research/macbert_train.py src/research/pretrained --output src/research/macbert
 ```
 
-`research/get_macbert.py` 需要网络下载基座权重。训练使用 `research/synthetic.jsonl` 中的构造样本。研究指标和限制记录在 `实验报告.md`。
+`src/research/get_macbert.py` 需要网络下载基座权重。训练使用 `src/research/synthetic.jsonl` 中的构造样本。研究指标和限制记录在 `docs/实验报告.md`。
 
 ## 项目结构
 
 | 路径 | 内容 |
 | --- | --- |
-| `agent.py`、`web/` | 本地 FastAPI 服务和图表工作台 |
-| `context-map/context-map/context_map/` | 上下文记录、检索、实验解析和地图生成 |
-| `extension/` | 浏览器扩展 |
-| `research/` | 场景分类、模型训练、偏好分析和评估材料 |
-| `requirements*.txt` | 基础、浏览器测试和研究依赖 |
-| `使用说明.md` | 工作台操作及可选服务说明 |
-| `实验报告.md` | 研究方法、结果和限制 |
+| `src/` | 应用、上下文地图子项目、网页、扩展和研究材料 |
+| `tests/` | Agent、浏览器工作流和服务验证脚本 |
+| `scripts/windows/` | Windows 启动脚本 |
+| `requirements/` | 基础、浏览器测试和研究依赖 |
+| `docs/` | 使用说明和实验报告 |
+| `README.md` | 项目介绍与 Conda 环境配置 |
 
 ## 隐私和数据
 

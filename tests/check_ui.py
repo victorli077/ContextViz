@@ -1,5 +1,9 @@
-import agent, threading, uvicorn, json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+
+import agent, threading, uvicorn, json
 from playwright.sync_api import sync_playwright
 
 server=uvicorn.Server(uvicorn.Config(agent.app,host='127.0.0.1',port=8765,log_level='error'))
@@ -65,10 +69,10 @@ with sync_playwright() as pw:
     assert value('!current()')
     click('#tools button:has-text("生成图表")')
     assert value('current().kind')=='bar'
-    cases=value(Path('research/bench.js').read_text('utf8'))
+    cases=value(Path('src/research/bench.js').read_text('utf8'))
     summary={k:sum(c[k] for c in cases) for k in ['initial','final','unchanged','changes']}
     print(summary)
-    Path('research/visual.json').write_text(json.dumps(dict(summary=summary,cases=cases),indent=2),'utf8')
+    Path('src/research/visual.json').write_text(json.dumps(dict(summary=summary,cases=cases),indent=2),'utf8')
     assert summary['unchanged']==100 and summary['initial']>summary['final']
     # Mock the extension API and two visible message elements, no account involved.
     p.set_content('<button>read</button><div id="status"></div><div data-message-author-role="user">hello</div><div data-message-author-role="assistant">A=1 B=2</div>')
@@ -79,7 +83,7 @@ with sync_playwright() as pw:
         window.captured=o.args[0]
       }}
     }""")
-    p.add_script_tag(path='extension/popup.js')
+    p.add_script_tag(path='src/extension/popup.js')
     p.locator('button').click()
     p.wait_for_function('window.captured?.length===2')
     assert value("captured[1].role")=='assistant'

@@ -6,6 +6,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
+src/.runtime/
 
 # Credentials and local application data
 .env
@@ -19,12 +20,12 @@ __pycache__/
 *.db-shm
 
 # Locally generated model downloads and benchmark outputs
-research/pretrained/
-research/new_run/
-research/macbert/model.safetensors
-research/preferences.csv
-research/盲标/*.json
-research/study-*.json
+src/research/pretrained/
+src/research/new_run/
+src/research/macbert/model.safetensors
+src/research/preferences.csv
+src/research/盲标/*.json
+src/research/study-*.json
 
 # Private exports and local browser-test artifacts
 *.private.*

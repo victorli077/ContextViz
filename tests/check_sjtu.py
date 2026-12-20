@@ -1,5 +1,10 @@
 """Two live requests with synthetic evidence. Start sjtu.py first."""
 import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+
 import agent
 from playwright.sync_api import sync_playwright
 

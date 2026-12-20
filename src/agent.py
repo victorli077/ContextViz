@@ -5,7 +5,7 @@ from threading import Timer
 from threading import Lock
 import time
 ROOT=Path(__file__).resolve().parent
-CORE=ROOT/'context-map/context-map'
+CORE=ROOT/'context_map'
 sys.path[:0]=[str(ROOT/'.runtime'),str(CORE)]
 from context_map import state, retrieval, render, connector
 from context_map.experiments import comparison_groups
