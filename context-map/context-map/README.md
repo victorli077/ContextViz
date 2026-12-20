@@ -28,14 +28,16 @@
 
 ## 运行环境
 
-源码运行需要Python 3.10或更新版本，使用Python标准库。解压后，打开包含本文件、context_map和pyproject.toml的文件夹，在该文件夹打开终端。
+核心子项目使用Python标准库，支持Python 3.10及以上版本。推荐沿用仓库根目录README中的Conda环境，并在包含本文件、context_map和pyproject.toml的文件夹打开终端。
 
 ```powershell
+conda create -n contextviz python=3.13 pip -y
+conda activate contextviz
 python --version
 python -X utf8 -m context_map --help
 ```
 
-如果本机使用Windows的Python启动器，可将下面命令中的python替换为py -3。查看静态演示只需要浏览器。
+如果已经按仓库根目录README创建并激活了contextviz环境，无需重复创建。查看静态演示只需要浏览器。
 
 ## 导入样例并亲自检索
 

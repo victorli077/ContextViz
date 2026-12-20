@@ -15,32 +15,23 @@ ContextViz 是一个面向中文长对话的本地项目助手。它从对话记
 
 ## 运行环境
 
-推荐 Windows 64 位和 Python 3.13。基础工作台依赖 FastAPI 与 Uvicorn。MacBERT 训练和研究脚本需要额外安装研究依赖。工作台使用 Edge 或 Chrome 浏览。
+推荐 Windows 64 位、Python 3.13 和 Conda。基础工作台依赖 FastAPI 与 Uvicorn。MacBERT 训练和研究脚本需要额外安装研究依赖。工作台使用 Edge 或 Chrome 浏览。
+
+在已初始化 Conda 的终端中克隆仓库，创建并激活独立环境，再安装基础依赖：
 
 ```powershell
 git clone https://github.com/victorli077/ContextViz.git
 cd ContextViz
-python -m venv .venv
+conda create -n contextviz python=3.13 pip -y
+conda activate contextviz
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -X utf8 agent.py --open
 ```
 
-在 Windows PowerShell 中安装依赖并启动：
+浏览器会打开 `http://127.0.0.1:8765/`。保持终端开启，按 `Ctrl+C` 停止服务。在激活 `contextviz` 环境后双击 `启动 ContextViz.cmd`，脚本也会使用当前 Conda 环境。
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -X utf8 agent.py --open
-```
-
-浏览器会打开 `http://127.0.0.1:8765/`。保持终端开启，按 `Ctrl+C` 停止服务。也可以在文件资源管理器中双击 `启动 ContextViz.cmd`，前提是 `py -3.13` 已安装。
-
-macOS 或 Linux 可以在仓库根目录执行：
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -X utf8 agent.py --open
-```
+macOS 或 Linux 使用相同的 Conda 创建、激活和安装命令，再运行 `python -X utf8 agent.py --open`。查看核心子项目的独立命令时，先按这里激活 `contextviz` 环境。
 
 静态示例可以直接用浏览器打开 `context-map/context-map/开始体验.html`。
 
@@ -53,9 +44,10 @@ git lfs install
 git lfs pull
 ```
 
-安装研究依赖后，运行 `启动 MacBERT.cmd`，或在仓库根目录启动工作台：
+先在已激活的 Conda 环境中安装研究依赖，再运行 `启动 MacBERT.cmd`，或在仓库根目录启动工作台：
 
 ```powershell
+python -m pip install -r requirements-research.txt
 $env:CONTEXTVIZ_CLASSIFIER = 'macbert'
 python -X utf8 agent.py --open
 ```
