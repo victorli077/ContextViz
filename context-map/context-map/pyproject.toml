@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-dialogue-context-map"
+version = "0.1.0"
+description = "面向中文项目会话的本地上下文地图与续聊助手"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+context-map = "context_map.cli:main"
+
+[tool.setuptools]
+packages = ["context_map"]
+
+[tool.setuptools.package-data]
+context_map = ["viewer.html", "demo.json"]

@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>ContextViz 展示偏好实验</title>
+<style>body{max-width:880px;margin:4vh auto;color:#17364b;background:#f2f6f8;font:16px/1.7 sans-serif}main{background:white;padding:25px;border-radius:14px}button,select,input{border:1px solid #98c6bd;border-radius:7px;background:#f4fbfa;padding:9px;margin:5px;font:inherit}button{color:#066859;cursor:pointer}h2{color:#087663}canvas{max-width:640px;width:100%;display:block;margin:auto}p{white-space:pre-wrap}b{color:teal}label{display:block;margin:8px}</style>
+<main><b>ContextViz · 个性化展示实验</b><section id="task"></section><canvas hidden id="image"></canvas><div id="response"></div></main>
+<script src="../web/draw.js"></script>
+<script>
+const types=['简短流程','多步流程','单组比较','多组比较','单条趋势','多条趋势']
+const orders=[[0,1,2],[1,2,0],[2,0,1],[2,1,0],[0,2,1],[1,0,2]]
+const policies=['manual','auto','personal']
+const add=(tag,text,parent=$('task'))=>{let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function btn(t,fn,parent){let b=add('button',t,parent);b.onclick=fn;return b}
+let person,answers=[],settings=[],trials=[],pos=0
+function reset(){for(let id of ['task','response'])$(id).replaceChildren();$('image').hidden=true;$('image').style.display='none'}
+function choice(opts,parent){
+ let e=add('select','',parent)
+ e.add(new Option('请选择',''))
+ opts.forEach((s,j)=>e.add(new Option(s,j)))
+ return e
+}
+function welcome(){
+ reset();add('h2','自愿参与 · 约 10 分钟')
+ add('p','你将设置六类图表的展示偏好，再完成 18 个阅读任务。记录匿名编号、选项、作答时间、展示方式和主观评分，供课程研究汇总。无姓名和账号信息，不上传网络。可随时关闭退出，交回结果前可删除下载文件。实验中请勿刷新。')
+ add('p','使用研究者提供的 01–16 编号，每人只使用一次。')
+ let id=add('input','');id.placeholder='两位编号'
+ btn('我同意参与',()=>{
+  if(!/^(0[1-9]|1[0-6])$/.test(id.value))return alert('编号应为 01–16')
+  person=id.value;setup()
+ })
+}
+function setup(){
+ reset();add('h2','阅读回答时，你希望图表如何出现？')
+ let selects=types.map((t,k)=>{let l=add('label',t+' · '+['录入到保存','清洗到模型评估','按组比较分数','两组实验结果','每轮损失','训练和验证曲线'][k]);return choice(['自动展开','仅保留按钮','暂不确定'],l)})
+ btn('开始任务',()=>{
+  if(selects.some(e=>!e.value))return alert('请选完六项')
+  settings=selects.map(e=>Number(e.value))
+  const order=orders[(Number(person)-1)%6]
+  for(let block=0;block<3;block++)for(let j=0;j<6;j++){
+   let k=(j+Number(person)+block*2)%6
+   trials.push({k,block,policy:policies[order[block]]})
+  }
+  show()
+ })
+}
+function example(k,b){
+ let kind=['flow','flow','bar','bar','line','line'][k]
+ let title=types[k],labels=['A','B','C','D'],series=[],question,options,answer,text
+ if(k<2){
+  let paths=k===0?[['申请','复核','归档'],['下载','解压','安装'],['导入','校验','保存']]:[['分句','分词','向量化','训练','评测','发布'],['采集','去重','标注','复核','抽检','入库'],['登录','上传','识别','编辑','签字','提交']]
+  labels=paths[b];text=labels.join('，然后');let idx=k===0?[0,1,0][b]:[2,3,1][b]
+  question=labels[idx]+'之后紧接着做什么？';options=[...labels].sort();answer=options.indexOf(labels[idx+1])
+ }else{
+  let a=[[62,91,73,85],[82,71,92,83],[70,88,76,93]][b]
+  let c=[[70,72,83,77],[64,85,74,71],[90,74,84,80]][b]
+  if(k>=4){labels=['第1轮','第2轮','第3轮','第4轮'];a=[[88,62,71,52],[95,83,64,70],[72,81,59,51]][b];c=[[91,80,75,79],[90,70,73,62],[81,86,74,67]][b]}
+  series=[[k>=4?'训练损失':'方法甲',a]]
+  if(k%2)series.push([k>=4?'验证损失':'方法乙',c])
+  text=series.map(([name,v])=>name+'为 '+v.map((x,i)=>labels[i]+' '+x).join('，')).join('。\n')
+  const [name,v]=series.at(-1);options=labels
+  question=name+(k>=4?'第一次回升发生在哪一轮？':'在哪组最高？')
+  answer=k>=4?v.findIndex((x,j)=>j>0&&x>v[j-1]):v.indexOf(Math.max(...v))
+ }
+ return {spec:{title,kind,labels,series},text,question,options,answer}
+}
+function show(){
+ reset()
+ if(pos===trials.length){
+  add('h2','感谢参与')
+  btn('下载匿名结果',()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({person,settings,answers})]));a.download='study-'+person+'.json';a.click()})
+  return
+ }
+ let t=trials[pos],q=example(t.k,t.block)
+ let automatic=t.policy==='auto'||(t.policy==='personal'&&settings[t.k]===0)
+ add('h2','任务 '+(pos+1)+' / 18');add('p',q.text+'。');add('p',q.question)
+ let shown=automatic,opened=false
+ paint(q.spec)
+ const toggle=btn('',()=>{shown=!shown;if(shown)opened=true;render()})
+ function render(){$('image').style.display=shown?'block':'none';$('image').hidden=!shown;toggle.textContent=shown?'收起图表':'查看图表'}
+ render()
+ let start=performance.now()
+ q.options.forEach((o,i)=>btn(o,()=>{
+  const ms=Math.round(performance.now()-start);toggle.disabled=true;$('response').replaceChildren()
+  let intent=choice(['希望自动展示','希望只提供按钮'],add('label','这道题你希望如何展示？',$('response')))
+  let intrusion=choice(['1 完全不打扰','2','3','4','5 非常打扰'],add('label','实际展示方式的打扰程度',$('response')))
+  btn('提交并继续',()=>{
+   if(!intent.value||!intrusion.value)return alert('请填写两项评价')
+   answers.push({...t,automatic,opened,ms,correct:i===q.answer,wantAuto:intent.value==='0',intrusion:Number(intrusion.value)+1})
+   pos++;show()
+  },$('response'))
+ },$('response')))
+}
+welcome()
+</script></html>

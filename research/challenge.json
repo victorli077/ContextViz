@@ -1,0 +1,270 @@
+{
+  "metrics": {
+    "rules": {
+      "correct": 6,
+      "macro_f1": 0.047619047619047616
+    },
+    "tfidf": {
+      "correct": 19,
+      "macro_f1": 0.5159803159803159
+    },
+    "macbert": {
+      "correct": 26,
+      "macro_f1": 0.7152458652458652
+    }
+  },
+  "items": [
+    {
+      "text": "我在第几次迭代开始过拟合的？",
+      "label": "趋势",
+      "rules": "解释",
+      "tfidf": "趋势",
+      "macbert": "上下文"
+    },
+    {
+      "text": "前十个 epoch 还在往下走吗",
+      "label": "趋势",
+      "rules": "解释",
+      "tfidf": "上下文",
+      "macbert": "趋势"
+    },
+    {
+      "text": "按季度看看访问量是不是越来越少",
+      "label": "趋势",
+      "rules": "解释",
+      "tfidf": "解释",
+      "macbert": "趋势"
+    },
+    {
+      "text": "帮我把这周每天的预测值连起来",
+      "label": "趋势",
+      "rules": "解释",
+      "tfidf": "缺失",
+      "macbert": "趋势"
+    },
+    {
+      "text": "学习率衰减到什么时候就不动了",
+      "label": "趋势",
+      "rules": "解释",
+      "tfidf": "解释",
+      "macbert": "趋势"
+    },
+    {
+      "text": "每天的新增注册人数是涨还是跌",
+      "label": "趋势",
+      "rules": "解释",
+      "tfidf": "上下文",
+      "macbert": "趋势"
+    },
+    {
+      "text": "这批候选里面谁花的显存最少",
+      "label": "比较",
+      "rules": "解释",
+      "tfidf": "缺失",
+      "macbert": "比较"
+    },
+    {
+      "text": "训练三种架构各自要跑多久，放一起瞧瞧",
+      "label": "比较",
+      "rules": "解释",
+      "tfidf": "比较",
+      "macbert": "比较"
+    },
+    {
+      "text": "列一下小模型和大模型各自跑了几秒",
+      "label": "比较",
+      "rules": "解释",
+      "tfidf": "比较",
+      "macbert": "比较"
+    },
+    {
+      "text": "我想知道哪个分词器占用内存最多",
+      "label": "比较",
+      "rules": "解释",
+      "tfidf": "解释",
+      "macbert": "比较"
+    },
+    {
+      "text": "甲乙丙这三组差了几个点",
+      "label": "比较",
+      "rules": "解释",
+      "tfidf": "比较",
+      "macbert": "比较"
+    },
+    {
+      "text": "不同学院的及格率能不能排个序",
+      "label": "比较",
+      "rules": "解释",
+      "tfidf": "比较",
+      "macbert": "比较"
+    },
+    {
+      "text": "用户点支付之后后台是怎么走的",
+      "label": "流程",
+      "rules": "解释",
+      "tfidf": "流程",
+      "macbert": "流程"
+    },
+    {
+      "text": "说说从录入到入库都经历啥",
+      "label": "流程",
+      "rules": "解释",
+      "tfidf": "趋势",
+      "macbert": "上下文"
+    },
+    {
+      "text": "把网络超时后再次请求的逻辑展开",
+      "label": "流程",
+      "rules": "解释",
+      "tfidf": "流程",
+      "macbert": "趋势"
+    },
+    {
+      "text": "验证码不对就回去重输，对了就进入主页，画给我",
+      "label": "流程",
+      "rules": "解释",
+      "tfidf": "流程",
+      "macbert": "缺失"
+    },
+    {
+      "text": "从收到工单一直到关闭怎么操作",
+      "label": "流程",
+      "rules": "解释",
+      "tfidf": "流程",
+      "macbert": "流程"
+    },
+    {
+      "text": "告诉我清洗完语料后紧接着干什么",
+      "label": "流程",
+      "rules": "解释",
+      "tfidf": "上下文",
+      "macbert": "流程"
+    },
+    {
+      "text": "数据表我下次再发，现在还画不了吧",
+      "label": "缺失",
+      "rules": "解释",
+      "tfidf": "上下文",
+      "macbert": "缺失"
+    },
+    {
+      "text": "我只有名称，没有对应分数",
+      "label": "缺失",
+      "rules": "解释",
+      "tfidf": "缺失",
+      "macbert": "缺失"
+    },
+    {
+      "text": "第二组漏填了，你先别算平均值",
+      "label": "缺失",
+      "rules": "解释",
+      "tfidf": "缺失",
+      "macbert": "缺失"
+    },
+    {
+      "text": "另外两个模型还在跑，怎么展示空位",
+      "label": "缺失",
+      "rules": "解释",
+      "tfidf": "流程",
+      "macbert": "流程"
+    },
+    {
+      "text": "横轴到底是秒还是分钟我也不清楚",
+      "label": "缺失",
+      "rules": "解释",
+      "tfidf": "解释",
+      "macbert": "缺失"
+    },
+    {
+      "text": "不知道具体多少，就记得大概提高了一些",
+      "label": "缺失",
+      "rules": "解释",
+      "tfidf": "缺失",
+      "macbert": "上下文"
+    },
+    {
+      "text": "反向传播到底是个啥",
+      "label": "解释",
+      "rules": "解释",
+      "tfidf": "流程",
+      "macbert": "解释"
+    },
+    {
+      "text": "能用白话说说自注意力吗",
+      "label": "解释",
+      "rules": "解释",
+      "tfidf": "解释",
+      "macbert": "解释"
+    },
+    {
+      "text": "为什么要把词变成向量",
+      "label": "解释",
+      "rules": "解释",
+      "tfidf": "解释",
+      "macbert": "解释"
+    },
+    {
+      "text": "通俗点讲，什么叫做梯度爆炸",
+      "label": "解释",
+      "rules": "解释",
+      "tfidf": "解释",
+      "macbert": "解释"
+    },
+    {
+      "text": "给初中生讲讲大语言模型",
+      "label": "解释",
+      "rules": "解释",
+      "tfidf": "比较",
+      "macbert": "解释"
+    },
+    {
+      "text": "正则化有什么用啊",
+      "label": "解释",
+      "rules": "解释",
+      "tfidf": "解释",
+      "macbert": "解释"
+    },
+    {
+      "text": "咱们一开始为啥放弃那个版本来着",
+      "label": "上下文",
+      "rules": "解释",
+      "tfidf": "趋势",
+      "macbert": "上下文"
+    },
+    {
+      "text": "帮我找找这句话最早是谁说的",
+      "label": "上下文",
+      "rules": "解释",
+      "tfidf": "解释",
+      "macbert": "解释"
+    },
+    {
+      "text": "上次说不能碰的那部分数据是哪份",
+      "label": "上下文",
+      "rules": "解释",
+      "tfidf": "上下文",
+      "macbert": "上下文"
+    },
+    {
+      "text": "把刚才改过的结论再发一遍",
+      "label": "上下文",
+      "rules": "解释",
+      "tfidf": "比较",
+      "macbert": "缺失"
+    },
+    {
+      "text": "那个约定到现在还算数不",
+      "label": "上下文",
+      "rules": "解释",
+      "tfidf": "上下文",
+      "macbert": "缺失"
+    },
+    {
+      "text": "新开聊天之后帮我接上昨天的工作",
+      "label": "上下文",
+      "rules": "解释",
+      "tfidf": "上下文",
+      "macbert": "缺失"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>上下文地图</title>
+<style>
+:root{color-scheme:light;--bg:#f4f5ef;--card:#fffefb;--ink:#20302d;--muted:#596762;--border:#d4dad0;--green:#195c47;--green-bg:#e1f1e4;--accent:#b66638;--dark:#18372f;font-family:"Source Sans 3","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.55}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #aa6535;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-weight:680;letter-spacing:-.04em;font-size:clamp(2rem,3vw,3rem);line-height:1.19;overflow-wrap:anywhere}
+h2{font-size:1.15rem}h3{font-size:1rem}a{color:var(--green);text-underline-offset:3px}button,a{touch-action:manipulation}.hidden,[hidden]{display:none!important}
+.top{background:var(--dark);color:#f0f2e8}.bar,.intro,.main{max-width:1600px;margin:auto;padding-left:clamp(1rem,3vw,3.5rem);padding-right:clamp(1rem,3vw,3.5rem)}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:48px;gap:1rem;font-size:13px;font-weight:600}.bar .brand{display:flex;align-items:center;gap:.7rem}
+.brand .mark{width:21px;height:20px;background:linear-gradient(to right,#b9db9f 0 36%,transparent 36% 62%,#b9db9f 62%) center/100% 5px no-repeat,linear-gradient(#b9db9f,#b9db9f) center/11px 2px no-repeat;transform:rotate(-30deg)}
+.downloads{color:#dbe7d4;display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}.downloads:hover{text-decoration:underline}
+.intro{padding-top:clamp(1.4rem,3.8vw,3rem);padding-bottom:1.1rem}.intro p{color:var(--muted);margin-top:.5rem}
+.tour{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1.4rem 0 .3rem}.tour button{border:1px solid var(--border);border-radius:9px;background:var(--card);padding:.8rem 1rem;text-align:left}.tour button:hover{border-color:var(--green);background:var(--green-bg)}.tour span{display:block;color:var(--muted);font-size:11px;margin-bottom:.25rem}.tour strong{font-size:14px;font-weight:650}
+.main{padding-bottom:2.8rem}.tabs{display:flex;gap:1.5rem;align-items:flex-end;border-bottom:1px solid var(--border);margin-bottom:1.15rem}
+.tabs button{border:0;background:none;padding:.58rem .12rem;font-weight:650;color:var(--muted);border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--green);border-color:var(--green)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,35%);gap:1rem;align-items:start}#detailPanel{max-height:76vh;overflow:auto;position:sticky;top:1rem}
+.card{border:1px solid var(--border);border-radius:12px;background:var(--card);min-width:0}.graphHead,.sideHead{padding:1rem 1.16rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.tools{display:flex;gap:.5rem;flex-wrap:wrap}select,.search{border:1px solid #b9c6b9;border-radius:6px;background:var(--card);padding:.32rem .5rem;font-size:13px}
+.desc{padding:.75rem 1.16rem;color:var(--muted);font-size:12px}.canvas{overflow:auto;border-top:1px solid #e9ece5;max-height:67vh;background-color:#f8f9f4;background-image:radial-gradient(#d9dfd3 .8px,transparent 1px);background-size:16px 16px}
+.lanes{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--columns),minmax(162px,1fr));gap:42px;padding:1.1rem 1.25rem 2rem;min-width:var(--canvas-width);min-height:260px}
+.lane{display:flex;flex-direction:column;gap:16px;min-width:0;pointer-events:none}.laneTitle{margin:0 0 .4rem;font-size:12px;color:#53615a;font-weight:600;text-align:left;z-index:1}.node{pointer-events:auto;position:relative;z-index:2;text-align:left;background:var(--card);border:1px solid #bbc8b9;border-left:4px solid var(--tone);border-radius:8px;padding:.67rem .72rem;width:100%;min-height:72px;display:flex;flex-direction:column;gap:.32rem;box-shadow:0 2px 4px #233c2c08}
+.node:hover{box-shadow:0 3px 9px #233c2c1f}.node[aria-pressed=true]{outline:2px solid var(--green);outline-offset:2px}.node.old{background:#f2f2ec;border-style:dashed}.node .title{font-weight:650;overflow-wrap:anywhere;line-height:1.45;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.kind-goal{--tone:#287250}.kind-option{--tone:#7d6a9e}.kind-task{--tone:#b3703d}.kind-constraint{--tone:#48728b}.kind-experiment{--tone:#95842e}
+.tableWrap{overflow:auto;padding:1rem}.results{border-collapse:collapse;width:100%;font-size:13px}.results th,.results td{padding:.7rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}.results th{color:var(--muted);font-weight:600}.timeline{list-style:none;padding:1rem 1.3rem;margin:0;max-height:72vh;overflow:auto}.timeline li{border-left:2px solid #b7ccbb;margin-left:.45rem;padding:0 0 1.1rem 1.2rem}.timeline .stepTitle{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}.timeline blockquote{margin:.4rem 0 0;color:var(--muted);white-space:pre-wrap}.timeline .link{font-weight:600}.comparison{padding:.7rem 1.3rem;border-bottom:1px solid var(--border);font-size:13px}.experimentFacts{width:100%;border-collapse:collapse;font-size:13px}.experimentFacts td{padding:.3rem;border-bottom:1px solid #e5e9df;vertical-align:top}.tabs{overflow-x:auto;white-space:nowrap}.tabs button{flex-shrink:0}
+.wires{position:absolute;inset:0;height:100%;width:100%;overflow:visible;z-index:0;pointer-events:none}.sideBody{padding:1rem 1.16rem;overflow-wrap:anywhere}.sideBody h3{line-height:1.44;margin:.45rem 0}.facts,.relations,.history{margin:1rem 0 0;padding:0}.sideBody h4{font-size:13px;margin:1.2rem 0 .4rem}.pill{display:inline-block;border-radius:5px;background:var(--green-bg);color:var(--green);padding:.15rem .5rem;font-size:12px}
+.link{background:none;border:0;padding:0;text-align:left;color:var(--green);text-decoration:underline;text-underline-offset:3px}.asideLabel,.small{font-size:12px;color:var(--muted)}
+.history,.relations{margin:0;list-style:none}.history li{padding:.45rem 0 .55rem .8rem;border-left:2px solid #bed3bf}.history li p{margin:.25rem 0;font-size:13px}.relations li{padding:.25rem 0}.empty{padding:1.8rem;color:var(--muted);font-size:14px}
+.dialogue{background:#f4f6ef;border-radius:0 7px 7px 0;margin:.7rem 0;padding:.65rem .75rem!important}.dialogue.assistant{background:#f1f3f8;border-left-color:#9eaec8}.dialogue .utterance{white-space:pre-wrap;line-height:1.7;margin:.45rem 0}.dialogue .speaker{font-size:12px;font-weight:700;color:var(--green)}.dialogue.assistant .speaker{color:#536b8a}.dialogue a{font-size:12px}
+.sourceList{padding:0 1.16rem 1rem}.source{border-top:1px solid #e4e7e0;padding:.95rem .6rem;overflow-wrap:anywhere}.source:first-child{border-top:0}.source:target,.source.selected{background:#eff5e9;border-radius:6px;box-shadow:inset 3px 0 0 #537f51}
+.source summary{cursor:pointer;line-height:1.55}.source summary strong{margin-right:.65rem}.excerpt{color:var(--muted);font-size:13px}.full{white-space:pre-wrap;font-family:inherit;line-height:1.65;margin:.7rem 0;overflow-wrap:anywhere}.origin{font:12px/1.5 Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+.sourceLinks{display:flex;flex-wrap:wrap;gap:.4rem .8rem;margin:.5rem 0}.rightLinks{display:flex;align-items:center;gap:.5rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1000px){.workspace{grid-template-columns:minmax(0,1fr)}#detailPanel{position:static;max-height:none}.canvas{max-height:58vh}.intro{padding-bottom:1.25rem}.graphHead,.sideHead{padding:.85rem 1rem}.sideBody{padding:1rem}}
+@media(max-width:580px){.tour{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{font-size:12px}.desc{padding:.6rem 1rem}.lanes{padding:.8rem 1rem 1.4rem}.graphHead{align-items:start}.card{border-radius:8px}.search{width:100%}}
+@media print{.top,.tabs,.tools,.downloads,.desc{display:none}.workspace{display:block}.canvas{max-height:none;overflow:visible}.lanes{min-width:0}.card{border-color:#aaa}.main,.intro{padding:8px}.sideBody{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><span class="brand"><span class="mark" aria-hidden="true"></span>对话上下文地图</span><a class="downloads" href="handoff.md" download>下载续聊资料 <span aria-hidden="true">↓</span></a></div></header>
+<section class="intro"><h1 id="projectTitle">上下文地图</h1><p id="counts"></p>
+<nav class="tour" aria-label="演示路径"><button id="goalStep" type="button"><span>01 · 从目标开始</span><strong>项目要做什么</strong></button><button id="progressStep" type="button"><span>02 · 查看进度</span><strong>已经推进到哪一步</strong></button><button id="evidenceStep" type="button"><span>03 · 核对依据</span><strong>决定来自哪段对话</strong></button><button id="optionsStep" type="button"><span>04 · 继续工作</span><strong>下一步有哪些方案</strong></button></nav>
+<p id="privacyNotice" class="small" role="note"></p></section>
+<main class="main">
+<nav class="tabs" aria-label="查看方式"><button id="graphTab" type="button" aria-controls="graphView">上下文地图</button><button id="timelineTab" type="button" aria-controls="timelineView">推进时间线</button><button id="experimentsTab" type="button" aria-controls="experimentsView">实验结果</button><button id="sourcesTab" type="button" aria-controls="sourcesView">会话原文</button></nav>
+<noscript>请启用 JavaScript 查看离线地图；续聊资料可直接打开 handoff.md 阅读。</noscript>
+<section id="graphView" class="workspace" aria-label="上下文地图">
+<section class="card"><div class="graphHead"><h2>项目关系</h2><div class="tools"><input id="nodeSearch" class="search" type="search" aria-label="检索节点" placeholder="检索目标、要求或实验"><select id="branch" aria-label="筛选分支"><option value="">全部分支</option></select><select id="scope" aria-label="筛选节点状态"><option value="all">含历史状态</option><option value="current">仅当前状态</option><option value="old">仅已退出项</option></select></div></div>
+<p class="desc">点击节点查看变更和依据。箭头指向子任务、备选方案或被替换的旧项。</p><div id="canvas" class="canvas"><div id="lanes" class="lanes"></div></div></section>
+<aside class="card" id="detailPanel"><div class="sideHead"><h2>节点详情</h2></div><div id="detail" class="sideBody" aria-live="polite"></div></aside>
+</section>
+<section id="timelineView" class="card" aria-label="推进时间线" hidden><div class="graphHead"><h2>从目标到当前结果</h2></div><p class="desc" id="timelineNotice"></p><ol class="timeline" id="timelineList"></ol></section>
+<section id="experimentsView" class="card" aria-label="实验结果" hidden><div class="graphHead"><h2>实验与比较条件</h2></div><div id="comparisons"></div><div class="tableWrap"><table class="results"><thead><tr><th>实验</th><th>模型与分支</th><th>数据及评测条件</th><th>当前指标</th><th>状态</th></tr></thead><tbody id="experimentRows"></tbody></table></div></section>
+<section id="sourcesView" class="card" aria-label="对话依据" hidden><div class="graphHead"><h2 id="sourcesTitle">会话原文</h2><label><span class="sr">检索消息</span><input id="search" class="search" type="search" placeholder="检索消息内容、会话或消息 ID"></label></div><div class="sourceList" id="sourceList"></div></section>
+</main>
+<script id="data" type="application/json">/*SNAPSHOT_JSON*/</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const labels = data.labels;
+const shared = data.visibility === "share";
+const hasExcerpts = shared && data.messages.length > 0;
+const byId = id => document.getElementById(id);
+const nodes = new Map(data.nodes.map(n => [String(n.id),n]));
+const messages = new Map(data.messages.map(m => [String(m.id),m]));
+const branchName = name => name === "main" ? "主线" : name;
+const label = (group, value) => labels[group][value] ?? value;
+const old = n => ["superseded","withdrawn","expired"].includes(n.status);
+const sourceNodes = new Map();
+for(const node of data.nodes){
+  const ids = new Set([node.source_id, ...node.history.map(h=>h.source_id)]);
+  for(const id of ids){
+    const key = String(id);
+    if(!sourceNodes.has(key)) sourceNodes.set(key, []);
+    sourceNodes.get(key).push(node);
+  }
+}
+function el(tag, className="", text=""){
+  const value = document.createElement(tag);
+  if(className) value.className = className;
+  if(text !== "") value.textContent = text;
+  return value;
+}
+function link(type,id,text){
+  const a = el("a","",text);
+  a.href = "#"+type+"/"+encodeURIComponent(String(id));
+  return a;
+}
+let selected = null, boxes = new Map(), activeSource = "", currentView = "graph";
+const branches = [...new Set(data.nodes.map(n => n.branch))];
+for(const b of branches){
+  const opt = el("option","",branchName(b)); opt.value=b; byId("branch").append(opt);
+}
+byId("projectTitle").textContent = data.project;
+document.title = data.project+" · 上下文地图";
+byId("counts").textContent = shared ? data.nodes.length+" 个关键节点 · "+data.messages.length+" 段对话依据 · 脱敏分享版" : data.nodes.length+" 个节点　·　"+new Set(data.messages.map(m=>m.thread_id)).size+" 段会话　·　"+data.messages.length+" 条原文";
+byId("privacyNotice").textContent = shared ? (hasExcerpts ? "保留关键节点相关的脱敏对话片段，未收录完整会话或原始标识。" : "摘要版不包含对话片段或会话标识。")+"分享前请核对项目名称和摘要。" : "私有版包含会话原文和标识，仅用于本机核查。临时要求的适用范围见节点详情。";
+byId("sourcesTab").hidden = shared && !hasExcerpts;
+byId("evidenceStep").disabled = data.messages.length === 0;
+byId("sourcesTab").textContent = shared ? "关键对话" : "会话原文";
+byId("sourcesTitle").textContent = shared ? "关键节点相关对话" : "会话原文";
+if(shared) byId("search").placeholder="检索脱敏对话片段";
+function filteredNodes(){
+  const branch = byId("branch").value, scope = byId("scope").value;
+  const query=byId("nodeSearch").value.trim();
+  return data.nodes.filter(n => (!branch || n.branch===branch) && (scope==="all" || (scope==="old")===old(n)) && (!query||queryScore(n.title+" "+JSON.stringify(n.details??{}),query)>0));
+}
+function queryScore(text,query){
+  text=String(text).toLowerCase();query=query.toLowerCase();
+  if(!query)return 1;
+  if(text.includes(query))return 1000;
+  const tokens=query.match(/[a-z0-9_]+|[\u4e00-\u9fff]+/g)??[];
+  let score=0;
+  for(const token of tokens){if(/^[\u4e00-\u9fff]+$/.test(token)&&token.length>1){for(let i=0;i<token.length-1;i++)if(text.includes(token.slice(i,i+2)))score++;}else if(text.includes(token))score++;}
+  return score;
+}
+function metricText(info){return Object.entries(info?.metrics??{}).map(([name,m])=>name+" = "+m.value+" · "+({ratio:"比例",scalar:"标量",unknown:"单位待确认"}[m.unit]??m.unit)).join("；");}
+function experimentFacts(info){
+  const table=el("table","experimentFacts");
+  const names={model:"模型",dataset:"数据集",dataset_version:"数据版本",split:"划分",protocol:"评测协议",conclusion:"结论"};
+  for(const [key,name] of Object.entries(names)){if(!info[key])continue;const row=el("tr");row.append(el("td","small",name),el("td","",info[key]));table.append(row);}
+  if(Object.keys(info.metrics??{}).length){const row=el("tr");row.append(el("td","small","指标"),el("td","",metricText(info)));table.append(row);}
+  if(Object.keys(info.config??{}).length){const row=el("tr");row.append(el("td","small","配置"),el("td","",JSON.stringify(info.config)));table.append(row);}
+  return table;
+}
+function svg(tag, attrs){
+  const e=document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for(const [key,value] of Object.entries(attrs)) e.setAttribute(key,value);
+  return e;
+}
+function drawWires(){
+  if(currentView!=="graph") return;
+  const holder=byId("wires");
+  if(!holder) return;
+  holder.replaceChildren();
+  const defs=svg("defs",{});
+  for(const [name,color] of [["plain","#8e9f91"],["focus","#327153"]]){
+    const marker=svg("marker",{id:"arrow-"+name,viewBox:"0 0 7 7",refX:6,refY:3.5,markerWidth:6,markerHeight:6,orient:"auto"});
+    marker.append(svg("path",{d:"M0 0 L7 3.5 L0 7 Z",fill:color}));
+    defs.append(marker);
+  }
+  holder.append(defs);
+  const rect=holder.getBoundingClientRect();
+  const edges=data.edges.filter(e=>boxes.has(String(e.source))&&boxes.has(String(e.target)));
+  edges.sort((a,b)=>Number([a.source,a.target].map(String).includes(selected))-Number([b.source,b.target].map(String).includes(selected)));
+  for(const edge of edges){
+    const source=boxes.get(String(edge.source)).getBoundingClientRect(), target=boxes.get(String(edge.target)).getBoundingClientRect();
+    const rightward=target.left>source.left+3, same=Math.abs(target.left-source.left)<=3;
+    const startX=(rightward||same?source.right:source.left)-rect.left, endX=(rightward?target.left:target.right)-rect.left;
+    const startY=source.top-rect.top+source.height*.52, endY=target.top-rect.top+target.height*.52;
+    const bend=same?21:Math.min(85,Math.abs(endX-startX)*.47);
+    const sign=rightward||same?1:-1;
+    const path="M"+startX+","+startY+" C"+(startX+sign*bend)+","+startY+" "+(endX+(same?1:-sign)*bend)+","+endY+" "+endX+","+endY;
+    const focus=[edge.source,edge.target].map(String).includes(selected);
+    holder.append(svg("path",{d:path,fill:"none",stroke:focus?"#327153":"#8e9f91","stroke-width":focus?2.3:1.3,"stroke-dasharray":edge.kind==="replaces"?"4 3":"none","marker-end":"url(#arrow-"+(focus?"focus":"plain")+")"}));
+  }
+}
+function graph(){
+  const visible=filteredNodes();
+  if(!visible.some(n=>String(n.id)===selected)) selected=visible.length?String(visible[0].id):null;
+  const lanes=byId("lanes"); lanes.replaceChildren(); boxes=new Map();
+  if(!visible.length){
+    lanes.style.setProperty("--columns",1); lanes.style.setProperty("--canvas-width","0");
+    lanes.append(el("p","empty",data.nodes.length?"该筛选下没有节点。":"尚未记录目标或进度。可先查看会话原文。"));
+    detail(); return;
+  }
+  const kinds=["goal","constraint","option","task","experiment"].filter(k=>visible.some(n=>n.kind===k));
+  lanes.style.setProperty("--columns",kinds.length); lanes.style.setProperty("--canvas-width",(kinds.length*162+(kinds.length-1)*42+40)+"px");
+  const wires=svg("svg",{id:"wires",class:"wires","aria-hidden":"true"}); lanes.append(wires);
+  for(const kind of kinds){
+    const lane=el("section","lane"); lane.append(el("h3","laneTitle",label("kinds",kind)));
+    for(const node of visible.filter(n=>n.kind===kind)){
+      const button=el("button","node kind-"+kind+(old(node)?" old":"")); button.type="button";
+      button.title=node.title;
+      button.setAttribute("aria-pressed",String(String(node.id)===selected));
+      const evidenceCount=new Set(node.history.map(h=>h.source_id).filter(Boolean)).size;
+      button.append(el("span","title",node.title),el("span","meta",label("statuses",node.status)+" · "+branchName(node.branch)+(evidenceCount?" · "+evidenceCount+" 段依据":"")));
+      button.onclick=()=>{
+        const hash="#node/"+encodeURIComponent(node.id);
+        if(location.hash===hash) route();
+        else location.hash=hash;
+      };
+      boxes.set(String(node.id),button); lane.append(button);
+    }
+    lanes.append(lane);
+  }
+  requestAnimationFrame(drawWires); detail();
+}
+function detail(){
+  const area=byId("detail"); area.replaceChildren();
+  const n=nodes.get(selected); if(!n){area.append(el("p","small","暂无可查看的节点。")); return;}
+  area.append(el("span","pill",label("statuses",n.status)),el("h3","",n.title),el("p","small",label("kinds",n.kind)+" · "+branchName(n.branch)));
+  if(n.kind === "constraint") area.append(el("p","small","作用范围："+label("scopes",n.scope??"unknown")));
+  if(n.kind === "experiment") area.append(experimentFacts(n.details??{}));
+  const rels=data.edges.filter(e=>String(e.source)===selected || String(e.target)===selected);
+  if(rels.length){
+    area.append(el("h4","","关联节点")); const list=el("ul","relations");
+    const incoming={subtask:"所属目标",alternative:"关联目标",replaces:"被此项替换",experiment:"所属目标"};
+    for(const r of rels){
+      const forward=String(r.source)===selected, other=nodes.get(String(forward?r.target:r.source));
+      if(!other) continue;
+      const li=el("li"); li.append(el("span","small",(forward?label("edges",r.kind):incoming[r.kind]??r.kind)+" · "),link("node",other.id,other.title)); list.append(li);
+    }
+    area.append(list);
+  }
+  if(shared){
+    area.append(el("h4","","关键对话记录")); const list=el("ol","history");
+    for(const [i,h] of n.history.entries()){
+      const message=messages.get(String(h.source_id)); if(!message) continue;
+      const li=el("li","dialogue "+message.role);
+      li.append(el("span","speaker",label("roles",message.role)),el("span","small"," · "+label("actions",h.action)+" · "+label("statuses",h.status)),el("p","utterance",message.text),link("source",message.id,"查看对话片段 ↗"));
+      if(message.truncated) li.append(el("p","small","长引用已截短。"));
+      list.append(li);
+    }
+    if(!list.children.length) area.append(el("p","small","此节点没有可展示的对话片段。")); else area.append(list);
+    return;
+  }
+  area.append(el("h4","","变更与原文依据")); const history=el("ol","history");
+  for(const [i,h] of Array.from(n.history.entries()).reverse()){
+    const li=el("li"); li.append(el("span","asideLabel","v"+(i+1)+" · "+label("actions",h.action)+" · "+label("statuses",h.status)));
+    li.append(el("p","",h.title)); if(h.quote) li.append(el("p","small","“"+h.quote+"”"));
+    if(h.details)li.append(el("p","small",metricText(h.details)));
+    if(messages.has(String(h.source_id))) li.append(link("source",h.source_id,"查看该次原文"));
+    history.append(li);
+  }
+  if(!n.history.length && messages.has(String(n.source_id))){const li=el("li"); li.append(link("source",n.source_id,"查看原文")); history.append(li);}
+  area.append(history);
+}
+function sources(){
+  const list=byId("sourceList"); list.replaceChildren(); const term=byId("search").value.trim().toLowerCase();
+  const found=data.messages.map(m=>({message:m,score:queryScore((shared?[m.text]:[m.text,m.thread_id,m.item_id]).join(" "),term)})).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).map(r=>r.message);
+  if(!found.length){list.append(el("p","empty",data.messages.length?"没有找到符合条件的消息。":"尚未读取会话原文。"));return;}
+  for(const m of found){
+    const isCurrent=String(m.id)===activeSource;
+    const item=el("details","source"+(isCurrent?" selected":"")); item.open=isCurrent;
+    if(isCurrent) item.id="currentSource";
+    const summary=el("summary"); const text=m.text.replace(/\s+/g," ").trim();
+    summary.append(el("strong","",label("roles",m.role)),el("span","excerpt",text.slice(0,94)+(text.length>94?"…":"")));
+    const origin=el("p","origin",shared ? "节点相关摘录 · "+(data.messages.indexOf(m)+1)+(m.truncated?" · 长引用已截短":"") : "会话 "+m.thread_id+"　·　消息 "+m.item_id);
+    item.append(summary,el("p","full",m.text),origin);
+    const refs=sourceNodes.get(String(m.id))||[];
+    if(refs.length){const links=el("div","sourceLinks");links.append(el("span","small","相关节点"));for(const n of refs)links.append(link("node",n.id,n.title));item.append(links);}
+    list.append(item);
+  }
+}
+function timeline(){
+  const list=byId("timelineList");list.replaceChildren();
+  byId("timelineNotice").textContent=shared?"展示分享范围内节点的建立和最近变化。完整历史可在本机私有地图核对。":"按来源消息在本项目中的导入顺序展示，点击记录核对当时的原文。";
+  const order=new Map(data.messages.map((m,i)=>[String(m.id),i]));
+  const events=[];
+  for(const node of data.nodes)for(const event of node.history){if(messages.has(String(event.source_id)))events.push({node,event,position:order.get(String(event.source_id))});}
+  events.sort((a,b)=>a.position-b.position);
+  for(const {node,event,position} of events){
+    const item=el("li"), title=el("div","stepTitle");
+    title.append(el("span","small",(shared?"依据 ":"消息 ")+(position+1)),link("node",node.id,event.title??node.title),el("span","meta",branchName(node.branch)+" · "+label("actions",event.action)+" · "+label("statuses",event.status)));
+    item.append(title);
+    const source=messages.get(String(event.source_id));
+    item.append(el("blockquote","",event.quote||source.text));
+    if(event.details)item.append(el("p","small",metricText(event.details)));
+    item.append(link("source",event.source_id,shared?"查看摘录":"查看原文"));list.append(item);
+  }
+  if(!events.length)list.append(el("li","empty","此版本没有可展示的历史依据。"));
+}
+function experiments(){
+  const body=byId("experimentRows");body.replaceChildren();
+  for(const node of data.nodes.filter(n=>n.kind==="experiment")){
+    const info=node.details??{}, row=el("tr"), name=el("td");name.append(link("node",node.id,info.run_id??node.title));
+    row.append(name,el("td","",(info.model??"模型待补充")+" · "+branchName(node.branch)),el("td","",[info.dataset,info.dataset_version,info.split,info.protocol].filter(Boolean).join(" · ")||"比较条件待补充"),el("td","",metricText(info)||"尚无报告数值"),el("td","",label("statuses",node.status)));body.append(row);
+  }
+  const area=byId("comparisons");area.replaceChildren();
+  for(const group of data.experiment_comparisons?.groups??[]){area.append(el("p","comparison",[branchName(group.branch),group.dataset,group.dataset_version,group.split,group.protocol,group.metric].join(" · ")+"，当前"+(group.direction==="max"?"最高":"最低")+"报告来自 "+group.best_run_ids.join("、")+"（"+(group.direction==="max"?"越大越好":"越小越好")+"）。"));}
+  if(data.experiment_comparisons?.incomplete.length)area.append(el("p","comparison","部分结果的版本、划分、协议或单位待补充。"));
+  if(!body.children.length)area.append(el("p","empty","尚未记录实验。"));
+}
+function route(){
+  const raw=location.hash.slice(1); const slash=raw.indexOf("/");
+  const type=slash<0?raw:raw.slice(0,slash); let id="";
+  try{id=slash<0?"":decodeURIComponent(raw.slice(slash+1));}catch{ id=""; }
+  currentView=["timeline","experiments"].includes(type)?type:(!shared || hasExcerpts) && (type==="source"||type==="sources")?"sources":"graph";
+  for(const name of ["graph","sources","timeline","experiments"]){byId(name+"View").hidden=currentView!==name;byId(name+"Tab").setAttribute("aria-pressed",String(currentView===name));}
+  if(currentView==="timeline"){timeline();return;}if(currentView==="experiments"){experiments();return;}
+  if(currentView==="graph"){
+    if(type==="node" && nodes.has(id)){
+      if(!filteredNodes().some(n=>String(n.id)===id)){byId("branch").value="";byId("scope").value="all";byId("nodeSearch").value="";}
+      selected=id;
+    }
+    graph();
+    if(type==="node" && boxes.has(id)){
+      const target=boxes.get(id), canvas=byId("canvas");
+      const nodeRect=target.getBoundingClientRect(), bounds=canvas.getBoundingClientRect();
+      if(nodeRect.left<bounds.left||nodeRect.right>bounds.right)canvas.scrollLeft+=nodeRect.left-bounds.left-22;
+      if(nodeRect.top<bounds.top||nodeRect.bottom>bounds.bottom)canvas.scrollTop+=nodeRect.top-bounds.top-22;
+    }
+  }else{
+    activeSource=type==="source" && messages.has(id)?id:"";
+    if(activeSource)byId("search").value="";
+    sources();
+    if(activeSource)requestAnimationFrame(()=>byId("currentSource")?.scrollIntoView({block:"center"}));
+  }
+}
+byId("graphTab").onclick=()=>{location.hash="graph";};byId("sourcesTab").onclick=()=>{location.hash="sources";};
+byId("timelineTab").onclick=()=>{location.hash="timeline";};byId("experimentsTab").onclick=()=>{location.hash="experiments";};
+function openNode(node){if(!node)return;const hash="#node/"+encodeURIComponent(node.id);if(location.hash===hash)route();else location.hash=hash;}
+byId("goalStep").onclick=()=>openNode(data.nodes.find(n=>n.kind==="goal"&&!old(n)));
+byId("progressStep").onclick=()=>{const done=data.nodes.filter(n=>n.kind==="task"&&n.status==="reported_done");openNode(done[done.length-1]??data.nodes.find(n=>n.kind==="task"));};
+byId("evidenceStep").onclick=()=>{const node=nodes.get(selected), source=node?.history.find(h=>messages.has(String(h.source_id)))?.source_id;location.hash=source?"#source/"+encodeURIComponent(source):"#sources";};
+byId("optionsStep").onclick=()=>openNode(data.nodes.find(n=>n.kind==="option"&&n.status==="proposed")??data.nodes.find(n=>n.kind==="task"&&n.status!=="reported_done"));
+byId("scope").onchange=graph;byId("branch").onchange=graph;byId("search").oninput=sources;byId("nodeSearch").oninput=graph;
+window.addEventListener("hashchange",route);
+if(window.ResizeObserver)new ResizeObserver(drawWires).observe(byId("lanes"));
+window.addEventListener("resize",drawWires);route();
+</script>
+</body>
+</html>

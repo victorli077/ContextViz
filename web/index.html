@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextViz · 对话可视化助手</title><link rel="stylesheet" href="style.css">
+<header><div><b class="logo">⌘</b><strong>ContextViz</strong><span>对话可视化助手</span></div>
+<nav><label id="cloud"><input id="online" type="checkbox" disabled> 多模态 API</label><button id="settings">展示偏好</button><button id="importBtn" class="primary">＋ 导入对话</button></nav></header>
+<main>
+<section class="intro"><div><small>WORKSPACE &nbsp; / &nbsp; 01</small><h1 id="name">加载工作台…</h1></div><nav><button id="demo">还原演示</button><button id="map">完整地图 ↗</button><button id="pack">续聊包 ↓</button></nav></section>
+<section class="timeline panel"><div class="row"><b>上下文回放</b><span id="count"></span><input type="range" min="1" id="slider" aria-label="消息位置"><button id="prev">‹ 上一事件</button><button id="next">下一事件 ›</button><button id="end">最新</button></div><div id="milestones"></div></section>
+<div class="grid">
+<section class="panel chat"><div class="head"><b>✦ &nbsp; Agent</b><small id="mode">本地运行</small></div>
+<div id="log" aria-live="polite"></div>
+<div id="tools"></div>
+<form id="form"><textarea id="input" rows="2" placeholder="提问、输入数据或描述修改要求…" required></textarea><div class="row"><span id="scene">Enter 发送</span><button class="primary">发送 ↑</button></div></form>
+</section>
+<section class="panel studio"><div class="head tabs"><nav><button id="chartTab" class="selected">图表</button><button id="flowTab">上下文流转</button><button id="rawTab">原文</button></nav><button id="png">导出 PNG ↓</button></div>
+<div id="chart"><div class="row"><select id="versions" aria-label="版本"></select><nav><button id="edit">编辑标题</button><button id="check">检查图片</button></nav></div>
+<div id="canvasBox"><canvas id="image"></canvas></div><div id="audit"></div><div id="refs"></div></div>
+<div id="flow" hidden></div><div id="raw" hidden><input id="search" placeholder="搜索当前时间点之前的原文"><div id="results"></div></div>
+</section></div>
+<footer>ContextViz &nbsp; / &nbsp; 本地工作台　·　对话与图表保存在当前浏览器 <button id="clear">清空本地记录</button></footer>
+</main>
+<dialog id="modal"><div class="head"><b id="title"></b><button id="close">关闭 ×</button></div><div id="body"></div></dialog>
+<script src="draw.js"></script><script src="ui.js"></script><script src="actions.js"></script></html>

@@ -1,0 +1,13 @@
+{
+  "thread_id": "demo-reading-group-v2",
+  "messages": [
+    {"id": "m01", "role": "user", "text": "项目目标是做一个可追溯的对话地图。\n项目要求：数据保存在本地。\n下一步：接入 Codex 会话。"},
+    {"id": "m02", "role": "assistant", "text": "建议考虑方案「按目标分组」。"},
+    {"id": "m03", "role": "user", "text": "采用方案「按目标分组」。"},
+    {"id": "m04", "role": "user", "text": "把目标「做一个可追溯的对话地图」改为「做一个可续聊的项目地图」。"},
+    {"id": "m05", "role": "assistant", "text": "接入 Codex 会话已完成。"},
+    {"id": "m06", "role": "user", "text": "下一步：验证原文追溯。\n分支「课堂展示」：目标是演示两种地图布局。"},
+    {"id": "m07", "role": "assistant", "text": "分支「课堂展示」：建议考虑方案「按时间分组」。"},
+    {"id": "m08", "role": "user", "text": "正在验证原文追溯。"}
+  ]
+}

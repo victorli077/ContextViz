@@ -1,0 +1,19 @@
+{
+  "run_id": "E01",
+  "source_id": "替换为实际来源编号",
+  "quote": "替换为对应的逐字原文",
+  "status": "reported_done",
+  "details": {
+    "model": "BERT",
+    "dataset": "CourseText",
+    "dataset_version": "v1",
+    "split": "validation",
+    "protocol": "固定划分",
+    "metrics": {
+      "macro_f1": 0.82
+    },
+    "config": {
+      "seed": 42
+    }
+  }
+}

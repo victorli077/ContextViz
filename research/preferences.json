@@ -1,0 +1,85 @@
+{
+  "source": "https://github.com/gtvalab/ChartsEffectiveness/blob/3567c5c54c8e3347143cb1660b0ac6da9e4d3a6d/Raw-Data/perTask_Ranking/ranking.xls",
+  "sha256": "83daa74745a82a334daeee0e5a8ae9fbd7f4d38dff0389aeed58d1ed0862b705",
+  "primary": {
+    "n": 16,
+    "train": "CarData",
+    "test": "MovieData",
+    "trials": 48,
+    "hits": {
+      "uniform": 44,
+      "by_attribute": 44,
+      "personal": 45,
+      "matched": 43
+    },
+    "accuracy": {
+      "uniform": 0.9166666666666666,
+      "by_attribute": 0.9166666666666666,
+      "personal": 0.9375,
+      "matched": 0.8958333333333334
+    },
+    "matched_minus_uniform": -0.020833333333333336,
+    "bootstrap95": [
+      -0.0625,
+      0.0
+    ],
+    "better": 0,
+    "equal": 15,
+    "worse": 1,
+    "sign_test_p": 1
+  },
+  "all18": {
+    "n": 18,
+    "train": "CarData",
+    "test": "MovieData",
+    "trials": 54,
+    "hits": {
+      "uniform": 50,
+      "by_attribute": 50,
+      "personal": 51,
+      "matched": 48
+    },
+    "accuracy": {
+      "uniform": 0.9259259259259259,
+      "by_attribute": 0.9259259259259259,
+      "personal": 0.9444444444444444,
+      "matched": 0.8888888888888888
+    },
+    "matched_minus_uniform": -0.03703703703703704,
+    "bootstrap95": [
+      -0.0925925925925926,
+      0.0
+    ],
+    "better": 0,
+    "equal": 16,
+    "worse": 2,
+    "sign_test_p": 0.5
+  },
+  "reversed16": {
+    "n": 16,
+    "train": "MovieData",
+    "test": "CarData",
+    "trials": 48,
+    "hits": {
+      "uniform": 45,
+      "by_attribute": 45,
+      "personal": 46,
+      "matched": 43
+    },
+    "accuracy": {
+      "uniform": 0.9375,
+      "by_attribute": 0.9375,
+      "personal": 0.9583333333333334,
+      "matched": 0.8958333333333334
+    },
+    "matched_minus_uniform": -0.04166666666666667,
+    "bootstrap95": [
+      -0.10416666666666669,
+      0.0
+    ],
+    "better": 0,
+    "equal": 14,
+    "worse": 2,
+    "sign_test_p": 0.5
+  }
+}

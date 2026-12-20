@@ -1,0 +1,1207 @@
+{
+  "sha": "3567c5c54c8e3347143cb1660b0ac6da9e4d3a6d",
+  "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/3567c5c54c8e3347143cb1660b0ac6da9e4d3a6d",
+  "tree": [
+    {
+      "path": "README.md",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "ca423ab3b04f7e01f932ebc41ca50d68925ca5d5",
+      "size": 12934,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/ca423ab3b04f7e01f932ebc41ca50d68925ca5d5"
+    },
+    {
+      "path": "Raw-Data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "76abfefbf3787117af9da31c97b6cc977f637b84",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/76abfefbf3787117af9da31c97b6cc977f637b84"
+    },
+    {
+      "path": "Raw-Data/OverallData.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4061fe5fef00cbad3189987aea1ab4714fd17fba",
+      "size": 366628,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/4061fe5fef00cbad3189987aea1ab4714fd17fba"
+    },
+    {
+      "path": "Raw-Data/perTask_Ranking",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "22cd4b7d638f9aa3d1c6cb794a29d9a5b7c50903",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/22cd4b7d638f9aa3d1c6cb794a29d9a5b7c50903"
+    },
+    {
+      "path": "Raw-Data/perTask_Ranking/ranking.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d7ca5321869088e219d5e0e53cfaa2b1c8dc7ad9",
+      "size": 462299,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/d7ca5321869088e219d5e0e53cfaa2b1c8dc7ad9"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0dbb5117cb49c6fe0e2e4394de06c5ec5c78a037",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/0dbb5117cb49c6fe0e2e4394de06c5ec5c78a037"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/Anomalies_accuracy.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "094b9b3f1f4ebd54b3e5574a01dfa10556e9095a",
+      "size": 99328,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/094b9b3f1f4ebd54b3e5574a01dfa10556e9095a"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/Cluster_accuracy.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "cd0fb94beff157383fcf59fa0998ab1a9bdb1971",
+      "size": 96256,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/cd0fb94beff157383fcf59fa0998ab1a9bdb1971"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/Correlation_accuracy.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "c807df55bfaeb2a6034724d80c18769143d9e1a5",
+      "size": 89600,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/c807df55bfaeb2a6034724d80c18769143d9e1a5"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/Derived_accuracy.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e9b593565f478d2ed06482d797bf865c11cb8817",
+      "size": 94720,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/e9b593565f478d2ed06482d797bf865c11cb8817"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/Distribution_accuracy.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "8aac754a3f53e561b9a891ff1b79bea460230a72",
+      "size": 96768,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/8aac754a3f53e561b9a891ff1b79bea460230a72"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/Extremum_accuracy.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "230596fc92e35ed0926b55051882995489c2990c",
+      "size": 92672,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/230596fc92e35ed0926b55051882995489c2990c"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/Filter_accuracy.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "58c358f9352136b97933306b8c82c8a5edc767aa",
+      "size": 97280,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/58c358f9352136b97933306b8c82c8a5edc767aa"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/Order_accuracy.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e279bda373878377c69283ece04497dbdeaf31ca",
+      "size": 108032,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/e279bda373878377c69283ece04497dbdeaf31ca"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/Range_accuracy.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "87b69d19ad0ebad9ce9789c89647a23736f3114a",
+      "size": 111104,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/87b69d19ad0ebad9ce9789c89647a23736f3114a"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/Retrieve_accuracy.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "935e63aae53f960d98fe97c6b9a3236aaa3a3e58",
+      "size": 109056,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/935e63aae53f960d98fe97c6b9a3236aaa3a3e58"
+    },
+    {
+      "path": "Raw-Data/perTask_accuracy/_DS_Store",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "5008ddfcf53c02e82d7eee2e57c38e5672ef89f6",
+      "size": 6148,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/5008ddfcf53c02e82d7eee2e57c38e5672ef89f6"
+    },
+    {
+      "path": "Raw-Data/perTask_time",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8550c99f360829f1cbd32d66692aa7d6fec8a8d3",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/8550c99f360829f1cbd32d66692aa7d6fec8a8d3"
+    },
+    {
+      "path": "Raw-Data/perTask_time/Anomalies_time.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a2953bfba5bb6fff4a4fa37fadd983049826d361",
+      "size": 116736,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/a2953bfba5bb6fff4a4fa37fadd983049826d361"
+    },
+    {
+      "path": "Raw-Data/perTask_time/Cluster_time.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d1a86290dbca8393eaee38232498df1349de35bb",
+      "size": 118272,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/d1a86290dbca8393eaee38232498df1349de35bb"
+    },
+    {
+      "path": "Raw-Data/perTask_time/Correlation_time.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "51a7fd1c1db2518b0cbe31a557035fc4768d8acc",
+      "size": 73887,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/51a7fd1c1db2518b0cbe31a557035fc4768d8acc"
+    },
+    {
+      "path": "Raw-Data/perTask_time/Derived_time.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "f770057bd95ec242273c38b26a46824107d645c8",
+      "size": 109568,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/f770057bd95ec242273c38b26a46824107d645c8"
+    },
+    {
+      "path": "Raw-Data/perTask_time/Distribution_time.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "12faca77c30cae5f9751ba97c32d4f509dd7c7cf",
+      "size": 112640,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/12faca77c30cae5f9751ba97c32d4f509dd7c7cf"
+    },
+    {
+      "path": "Raw-Data/perTask_time/Extremum_time.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a308a6761bfbb2ba6859142d0bad8c1c718440ff",
+      "size": 111104,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/a308a6761bfbb2ba6859142d0bad8c1c718440ff"
+    },
+    {
+      "path": "Raw-Data/perTask_time/Filter_time.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "76f25e6df1f396045c011148627398f633613b62",
+      "size": 111616,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/76f25e6df1f396045c011148627398f633613b62"
+    },
+    {
+      "path": "Raw-Data/perTask_time/Order_time.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "830166a9c2c37663d4bd427e719c8c6d699dd0a7",
+      "size": 113152,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/830166a9c2c37663d4bd427e719c8c6d699dd0a7"
+    },
+    {
+      "path": "Raw-Data/perTask_time/Range_time.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "0edf3ec1bd75bba9464738369f42c02cce5b4e59",
+      "size": 113152,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/0edf3ec1bd75bba9464738369f42c02cce5b4e59"
+    },
+    {
+      "path": "Raw-Data/perTask_time/Retrieve_time.xls",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "7594d3dd7acc4c7b26a802f09eba65b0b1123071",
+      "size": 112128,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/7594d3dd7acc4c7b26a802f09eba65b0b1123071"
+    },
+    {
+      "path": "Raw-Data/perTask_time/_DS_Store",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "5008ddfcf53c02e82d7eee2e57c38e5672ef89f6",
+      "size": 6148,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/5008ddfcf53c02e82d7eee2e57c38e5672ef89f6"
+    },
+    {
+      "path": "SPSS-Analysis",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b061b83c3694d0bd64bfc2a5433b2cf9b7f9b409",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/b061b83c3694d0bd64bfc2a5433b2cf9b7f9b409"
+    },
+    {
+      "path": "SPSS-Analysis/Anomalies",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b7f078f7bdc309fcfd2cfbb77f31f6577cf08f95",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/b7f078f7bdc309fcfd2cfbb77f31f6577cf08f95"
+    },
+    {
+      "path": "SPSS-Analysis/Anomalies/Anomalies_Accuracy.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6311d2c16e300bb549e998833f43d99354520bdd",
+      "size": 115018,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/6311d2c16e300bb549e998833f43d99354520bdd"
+    },
+    {
+      "path": "SPSS-Analysis/Anomalies/Anomalies_Accuracy.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c09e0a67daa1a17182d9622324a869120f15ccf",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/6c09e0a67daa1a17182d9622324a869120f15ccf"
+    },
+    {
+      "path": "SPSS-Analysis/Anomalies/Anomalies_Accuracy.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8eed0097ff9d4c3598731934e14785949e821b0d",
+      "size": 32522,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/8eed0097ff9d4c3598731934e14785949e821b0d"
+    },
+    {
+      "path": "SPSS-Analysis/Anomalies/Anomalies_Ranking.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a1210a52b2cd007956e91c577de4648b80e4fc1",
+      "size": 113459,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/4a1210a52b2cd007956e91c577de4648b80e4fc1"
+    },
+    {
+      "path": "SPSS-Analysis/Anomalies/Anomalies_Ranking.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92f254c22b31f6f886919c62170acc72c60d5847",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/92f254c22b31f6f886919c62170acc72c60d5847"
+    },
+    {
+      "path": "SPSS-Analysis/Anomalies/Anomalies_Ranking.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3863c78f66f0f4738a858dc2cb492d5905c36d8",
+      "size": 32237,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/d3863c78f66f0f4738a858dc2cb492d5905c36d8"
+    },
+    {
+      "path": "SPSS-Analysis/Anomalies/Anomalies_Time.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5e654557577de8ef9049c5ebff35cb148987074",
+      "size": 112753,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/c5e654557577de8ef9049c5ebff35cb148987074"
+    },
+    {
+      "path": "SPSS-Analysis/Anomalies/Anomalies_Time.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88a55828e3d85985d57d3577fa1045be66323b1c",
+      "size": 7985,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/88a55828e3d85985d57d3577fa1045be66323b1c"
+    },
+    {
+      "path": "SPSS-Analysis/Anomalies/Anomalies_Time.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57f4bff866431609d0e7af50a5ac9255e7cd7c83",
+      "size": 994,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/57f4bff866431609d0e7af50a5ac9255e7cd7c83"
+    },
+    {
+      "path": "SPSS-Analysis/Cluster",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e3b498325de759df4bbc00e350fc57f623f04f9d",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/e3b498325de759df4bbc00e350fc57f623f04f9d"
+    },
+    {
+      "path": "SPSS-Analysis/Cluster/Cluster_Accuracy.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2e459d788629baf97fe0cba3cc49168feb7d6d4",
+      "size": 108563,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/f2e459d788629baf97fe0cba3cc49168feb7d6d4"
+    },
+    {
+      "path": "SPSS-Analysis/Cluster/Cluster_Accuracy.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f86ae28fbca4cdb7914c435eb9dace54ebd0aad",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/5f86ae28fbca4cdb7914c435eb9dace54ebd0aad"
+    },
+    {
+      "path": "SPSS-Analysis/Cluster/Cluster_Accuracy.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "817c319f8704a00e894b1ebcfe24ad7a8df03da5",
+      "size": 32468,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/817c319f8704a00e894b1ebcfe24ad7a8df03da5"
+    },
+    {
+      "path": "SPSS-Analysis/Cluster/Cluster_Ranking.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "040578739703808a0e3f8e076727d69b4ecc9e6c",
+      "size": 112462,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/040578739703808a0e3f8e076727d69b4ecc9e6c"
+    },
+    {
+      "path": "SPSS-Analysis/Cluster/Cluster_Ranking.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2de17085c1187b9e6072a21aa396b2b9b5bd3c27",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/2de17085c1187b9e6072a21aa396b2b9b5bd3c27"
+    },
+    {
+      "path": "SPSS-Analysis/Cluster/Cluster_Ranking.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c19636d14b76e0512eba40d11822997043ec4f1",
+      "size": 31356,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/4c19636d14b76e0512eba40d11822997043ec4f1"
+    },
+    {
+      "path": "SPSS-Analysis/Cluster/Cluster_Time.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "299bea712f831379b9c56edddc2bb159e41cb31d",
+      "size": 113697,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/299bea712f831379b9c56edddc2bb159e41cb31d"
+    },
+    {
+      "path": "SPSS-Analysis/Cluster/Cluster_Time.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b97ff5bdc4b51e5b88b8a43fafdcd8ac47c54d55",
+      "size": 7993,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/b97ff5bdc4b51e5b88b8a43fafdcd8ac47c54d55"
+    },
+    {
+      "path": "SPSS-Analysis/Cluster/Cluster_Time.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d73c577896a0609a16db39eda4a4958152865906",
+      "size": 39809,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/d73c577896a0609a16db39eda4a4958152865906"
+    },
+    {
+      "path": "SPSS-Analysis/Correlation",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9add34e7e324d5794a7dd7bc2d22ea094aa529af",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/9add34e7e324d5794a7dd7bc2d22ea094aa529af"
+    },
+    {
+      "path": "SPSS-Analysis/Correlation/Correlation_Accuracy.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0239a1879cfce6fb6ad47e8251812ca3735dc3f2",
+      "size": 99800,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/0239a1879cfce6fb6ad47e8251812ca3735dc3f2"
+    },
+    {
+      "path": "SPSS-Analysis/Correlation/Correlation_Accuracy.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2b0113422f2e25adf1c2b4fd421d553ee636050",
+      "size": 2745,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/b2b0113422f2e25adf1c2b4fd421d553ee636050"
+    },
+    {
+      "path": "SPSS-Analysis/Correlation/Correlation_Accuracy.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "831c1865503944f07097d781a2edeef32fb84ac7",
+      "size": 30671,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/831c1865503944f07097d781a2edeef32fb84ac7"
+    },
+    {
+      "path": "SPSS-Analysis/Correlation/Correlation_Ranking.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f671c016da527b269f2b3f74c1060b7c037533e1",
+      "size": 105011,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/f671c016da527b269f2b3f74c1060b7c037533e1"
+    },
+    {
+      "path": "SPSS-Analysis/Correlation/Correlation_Ranking.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15c7b7b7d56f84f5982796104e48b4a7bc761826",
+      "size": 2745,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/15c7b7b7d56f84f5982796104e48b4a7bc761826"
+    },
+    {
+      "path": "SPSS-Analysis/Correlation/Correlation_Ranking.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5210549d0306c2a9659ecc2017544f0119b2ff5d",
+      "size": 30134,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/5210549d0306c2a9659ecc2017544f0119b2ff5d"
+    },
+    {
+      "path": "SPSS-Analysis/Correlation/Correlation_Time.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99e14a88e19acaf5ca7524efedbc414ae9f79898",
+      "size": 106376,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/99e14a88e19acaf5ca7524efedbc414ae9f79898"
+    },
+    {
+      "path": "SPSS-Analysis/Correlation/Correlation_Time.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a540e27f21583cc468ebd867c0203b76823e0fe7",
+      "size": 5377,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/a540e27f21583cc468ebd867c0203b76823e0fe7"
+    },
+    {
+      "path": "SPSS-Analysis/Correlation/Correlation_Time.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c531b8c6a983e47682162c51ac398b344ad1f062",
+      "size": 36606,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/c531b8c6a983e47682162c51ac398b344ad1f062"
+    },
+    {
+      "path": "SPSS-Analysis/Derived",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "aa127a31e6b508b10b046a6a73d24c7398d162c1",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/aa127a31e6b508b10b046a6a73d24c7398d162c1"
+    },
+    {
+      "path": "SPSS-Analysis/Derived/Derived_Accuracy.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80f67af7fd9a2488517e1b70983eac075668a8c3",
+      "size": 107788,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/80f67af7fd9a2488517e1b70983eac075668a8c3"
+    },
+    {
+      "path": "SPSS-Analysis/Derived/Derived_Accuracy.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e3599ec80447a740311b96647efaa69742d2939",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/3e3599ec80447a740311b96647efaa69742d2939"
+    },
+    {
+      "path": "SPSS-Analysis/Derived/Derived_Accuracy.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33c3074b5d2f498755920851e0e2fb2af25b937c",
+      "size": 33339,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/33c3074b5d2f498755920851e0e2fb2af25b937c"
+    },
+    {
+      "path": "SPSS-Analysis/Derived/Derived_Ranking.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65b0ed9efdc063ac99d78786b304f193790aae6f",
+      "size": 112500,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/65b0ed9efdc063ac99d78786b304f193790aae6f"
+    },
+    {
+      "path": "SPSS-Analysis/Derived/Derived_Ranking.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bb34379f393bd0b4dc86448d8309db58953cec4",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/8bb34379f393bd0b4dc86448d8309db58953cec4"
+    },
+    {
+      "path": "SPSS-Analysis/Derived/Derived_Ranking.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d71d756c2f678e12ee58871597262f17d178dd9",
+      "size": 31484,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/0d71d756c2f678e12ee58871597262f17d178dd9"
+    },
+    {
+      "path": "SPSS-Analysis/Derived/Derived_Time.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82a3c8e2071b62f9faaea5cc093716b57bd8421d",
+      "size": 113627,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/82a3c8e2071b62f9faaea5cc093716b57bd8421d"
+    },
+    {
+      "path": "SPSS-Analysis/Derived/Derived_Time.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e87fea6022142a55211af596116553b3c7aa912",
+      "size": 8073,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/3e87fea6022142a55211af596116553b3c7aa912"
+    },
+    {
+      "path": "SPSS-Analysis/Derived/Derived_Time.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b20b3cb311034eac3cd0971f5bbd9a442b2e50ab",
+      "size": 39780,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/b20b3cb311034eac3cd0971f5bbd9a442b2e50ab"
+    },
+    {
+      "path": "SPSS-Analysis/Distribution",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3f49c2589fbf0c92cfe12e2ccdb0b1a0dcd3bcff",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/3f49c2589fbf0c92cfe12e2ccdb0b1a0dcd3bcff"
+    },
+    {
+      "path": "SPSS-Analysis/Distribution/Distribution_Accuracy.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61a90d85b57853b95195b34d4b92d8b003fa497b",
+      "size": 115721,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/61a90d85b57853b95195b34d4b92d8b003fa497b"
+    },
+    {
+      "path": "SPSS-Analysis/Distribution/Distribution_Accuracy.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c539a40922fea4438a297ed7f99e9acbf57028a7",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/c539a40922fea4438a297ed7f99e9acbf57028a7"
+    },
+    {
+      "path": "SPSS-Analysis/Distribution/Distribution_Accuracy.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97b0ea6bc2ef6774af5ff0076fe48c181d75a8fe",
+      "size": 33264,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/97b0ea6bc2ef6774af5ff0076fe48c181d75a8fe"
+    },
+    {
+      "path": "SPSS-Analysis/Distribution/Distribution_Ranking.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f97a7c5309e4de7f999874c1883318c084761863",
+      "size": 113566,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/f97a7c5309e4de7f999874c1883318c084761863"
+    },
+    {
+      "path": "SPSS-Analysis/Distribution/Distribution_Ranking.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d065debe6af659d820857cc4f520442eb78194c0",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/d065debe6af659d820857cc4f520442eb78194c0"
+    },
+    {
+      "path": "SPSS-Analysis/Distribution/Distribution_Ranking.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce73ed3b46f5e8e0d9841c9a3d34c7f2ff1d3670",
+      "size": 31942,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/ce73ed3b46f5e8e0d9841c9a3d34c7f2ff1d3670"
+    },
+    {
+      "path": "SPSS-Analysis/Distribution/Distribution_Time.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a18b50c5dbfc3b371b14520293adcfe98271582",
+      "size": 113345,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/2a18b50c5dbfc3b371b14520293adcfe98271582"
+    },
+    {
+      "path": "SPSS-Analysis/Distribution/Distribution_Time.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5e1502485e64f9c0cf0beafaa7d902c9172ef5f",
+      "size": 8041,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/a5e1502485e64f9c0cf0beafaa7d902c9172ef5f"
+    },
+    {
+      "path": "SPSS-Analysis/Distribution/Distribution_Time.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ef2bac71fdc8a6719d2a491112e92f66efbcc92",
+      "size": 39764,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/5ef2bac71fdc8a6719d2a491112e92f66efbcc92"
+    },
+    {
+      "path": "SPSS-Analysis/EXtremum",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "941f1a1b70ecc2d61d552bf6d1c325ce0852f022",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/941f1a1b70ecc2d61d552bf6d1c325ce0852f022"
+    },
+    {
+      "path": "SPSS-Analysis/EXtremum/Extremum_Accuracy.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afe7fa5c8a6b641f7de604c792915a5b004ebd27",
+      "size": 115388,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/afe7fa5c8a6b641f7de604c792915a5b004ebd27"
+    },
+    {
+      "path": "SPSS-Analysis/EXtremum/Extremum_Accuracy.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c640b7e9a0aec08b95a7e734b5c9746feb6bcb0",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/3c640b7e9a0aec08b95a7e734b5c9746feb6bcb0"
+    },
+    {
+      "path": "SPSS-Analysis/EXtremum/Extremum_Accuracy.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db7b0d568d600b037f9409769b53a9271bca0dfb",
+      "size": 33162,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/db7b0d568d600b037f9409769b53a9271bca0dfb"
+    },
+    {
+      "path": "SPSS-Analysis/EXtremum/Extremum_Ranking.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e7a17a4885cdcdd715d9e5202aacee051846386",
+      "size": 113214,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/0e7a17a4885cdcdd715d9e5202aacee051846386"
+    },
+    {
+      "path": "SPSS-Analysis/EXtremum/Extremum_Ranking.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8adc5855a211d051173f4dfb27735bea9b7359b2",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/8adc5855a211d051173f4dfb27735bea9b7359b2"
+    },
+    {
+      "path": "SPSS-Analysis/EXtremum/Extremum_Ranking.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef7bbaba0d9dc10b30653d57f5ad747651899331",
+      "size": 31718,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/ef7bbaba0d9dc10b30653d57f5ad747651899331"
+    },
+    {
+      "path": "SPSS-Analysis/EXtremum/Extremum_Time.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96afff03c06ba7384d08fcf8393dd5dc0406497b",
+      "size": 113504,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/96afff03c06ba7384d08fcf8393dd5dc0406497b"
+    },
+    {
+      "path": "SPSS-Analysis/EXtremum/Extremum_Time.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b98573149c9b06d5dd25b5d574abbcf57fbbdf20",
+      "size": 7961,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/b98573149c9b06d5dd25b5d574abbcf57fbbdf20"
+    },
+    {
+      "path": "SPSS-Analysis/EXtremum/Extremum_Time.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "478c310d0e5581abff624e5ae6caeade08741fb8",
+      "size": 39861,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/478c310d0e5581abff624e5ae6caeade08741fb8"
+    },
+    {
+      "path": "SPSS-Analysis/Filter",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "42b25773794d4299822499189bf57062c5b855e8",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/42b25773794d4299822499189bf57062c5b855e8"
+    },
+    {
+      "path": "SPSS-Analysis/Filter/Filter_Accuracy.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d88025a3dd3b3951f41314282605d40a51748b5",
+      "size": 115217,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/1d88025a3dd3b3951f41314282605d40a51748b5"
+    },
+    {
+      "path": "SPSS-Analysis/Filter/Filter_Accuracy.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8adcf613acbba13b8ad3e0bf363d1209d05616a",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/d8adcf613acbba13b8ad3e0bf363d1209d05616a"
+    },
+    {
+      "path": "SPSS-Analysis/Filter/Filter_Accuracy.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e415a085df194e6878dd8540919fba236affa89c",
+      "size": 32346,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/e415a085df194e6878dd8540919fba236affa89c"
+    },
+    {
+      "path": "SPSS-Analysis/Filter/Filter_Ranking.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3398f8f6c3fd64ad7e0f1f31ed4c11892d3598ef",
+      "size": 90796,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/3398f8f6c3fd64ad7e0f1f31ed4c11892d3598ef"
+    },
+    {
+      "path": "SPSS-Analysis/Filter/Filter_Ranking.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29b567fa48df29198e3536509734a9cc3c52890c",
+      "size": 3905,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/29b567fa48df29198e3536509734a9cc3c52890c"
+    },
+    {
+      "path": "SPSS-Analysis/Filter/Filter_Ranking.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d5269fa9f23280f200fc661d177533f2a5b094a",
+      "size": 25598,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/1d5269fa9f23280f200fc661d177533f2a5b094a"
+    },
+    {
+      "path": "SPSS-Analysis/Filter/Filter_Time.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0eaea538802494f49d6a4a6a7d1ecd77b81cb41e",
+      "size": 113322,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/0eaea538802494f49d6a4a6a7d1ecd77b81cb41e"
+    },
+    {
+      "path": "SPSS-Analysis/Filter/Filter_Time.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0abf99e2cfea55c39037d38abe8e054698cfaa3e",
+      "size": 8097,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/0abf99e2cfea55c39037d38abe8e054698cfaa3e"
+    },
+    {
+      "path": "SPSS-Analysis/Filter/Filter_Time.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "145f9457886eac93c4cf7f960b64a554b4409430",
+      "size": 39746,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/145f9457886eac93c4cf7f960b64a554b4409430"
+    },
+    {
+      "path": "SPSS-Analysis/Order",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f62896447b989eb38f311d99245f2cfb3c923c96",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/f62896447b989eb38f311d99245f2cfb3c923c96"
+    },
+    {
+      "path": "SPSS-Analysis/Order/Order_Accuracy.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d02d6b9f44bb6af880ef9759acaad063f6d0d99",
+      "size": 129530,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/3d02d6b9f44bb6af880ef9759acaad063f6d0d99"
+    },
+    {
+      "path": "SPSS-Analysis/Order/Order_Accuracy.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df211408d2dda15915cf58cca10672c0c2b4a7dd",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/df211408d2dda15915cf58cca10672c0c2b4a7dd"
+    },
+    {
+      "path": "SPSS-Analysis/Order/Order_Accuracy.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8ff3c77478d3afd88d3313727d353b1f5a28913",
+      "size": 32646,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/b8ff3c77478d3afd88d3313727d353b1f5a28913"
+    },
+    {
+      "path": "SPSS-Analysis/Order/Order_Ranking.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dda79c26aeddce9edab152e98006dd8dc99f73a4",
+      "size": 106352,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/dda79c26aeddce9edab152e98006dd8dc99f73a4"
+    },
+    {
+      "path": "SPSS-Analysis/Order/Order_Ranking.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf5376c320a495a71d4992de77ca34a68bf8fcb3",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/cf5376c320a495a71d4992de77ca34a68bf8fcb3"
+    },
+    {
+      "path": "SPSS-Analysis/Order/Order_Ranking.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6b636ffcb8500bffbc82a1fa731282146519771",
+      "size": 27979,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/b6b636ffcb8500bffbc82a1fa731282146519771"
+    },
+    {
+      "path": "SPSS-Analysis/Order/Order_Time.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59fc7b6422a523546e0a6163f41cad6b9d29fb1d",
+      "size": 205709,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/59fc7b6422a523546e0a6163f41cad6b9d29fb1d"
+    },
+    {
+      "path": "SPSS-Analysis/Order/Order_Time.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81e2ee70666f4f2d2beece25dc5eb2ad159c7ac3",
+      "size": 8153,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/81e2ee70666f4f2d2beece25dc5eb2ad159c7ac3"
+    },
+    {
+      "path": "SPSS-Analysis/Order/Order_Time.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50b167fea3142d5932df56b0bf182a420292176a",
+      "size": 70151,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/50b167fea3142d5932df56b0bf182a420292176a"
+    },
+    {
+      "path": "SPSS-Analysis/Range",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6b9744236dc47706f84f54fb7a8f9621849e0d39",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/6b9744236dc47706f84f54fb7a8f9621849e0d39"
+    },
+    {
+      "path": "SPSS-Analysis/Range/Range_Accuracy.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95280a23fa858d6ed4f6526bd1fb8872c70af9fd",
+      "size": 115457,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/95280a23fa858d6ed4f6526bd1fb8872c70af9fd"
+    },
+    {
+      "path": "SPSS-Analysis/Range/Range_Accuracy.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ad631da9fc8a3e19a1a55a2c0861447e3cbb5e2",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/5ad631da9fc8a3e19a1a55a2c0861447e3cbb5e2"
+    },
+    {
+      "path": "SPSS-Analysis/Range/Range_Accuracy.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6e31e72d329f27a523e71a560d05d9c3b26979f",
+      "size": 32431,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/e6e31e72d329f27a523e71a560d05d9c3b26979f"
+    },
+    {
+      "path": "SPSS-Analysis/Range/Range_Ranking.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c3ffedbd61ffc3a7689ce0ba5af5b2d272126e2",
+      "size": 113048,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/0c3ffedbd61ffc3a7689ce0ba5af5b2d272126e2"
+    },
+    {
+      "path": "SPSS-Analysis/Range/Range_Ranking.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac703f4af7de712c05841893f332cb7ef5430def",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/ac703f4af7de712c05841893f332cb7ef5430def"
+    },
+    {
+      "path": "SPSS-Analysis/Range/Range_Ranking.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9de2a69acd930fc305dd58ec7b827ddbed6f712",
+      "size": 31517,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/a9de2a69acd930fc305dd58ec7b827ddbed6f712"
+    },
+    {
+      "path": "SPSS-Analysis/Range/Range_Time.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "745848366976c4fe62ada3e39c447947d35620c1",
+      "size": 113346,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/745848366976c4fe62ada3e39c447947d35620c1"
+    },
+    {
+      "path": "SPSS-Analysis/Range/Range_Time.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee180b63a17d280f754e3dc084c60f761e468fd4",
+      "size": 8137,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/ee180b63a17d280f754e3dc084c60f761e468fd4"
+    },
+    {
+      "path": "SPSS-Analysis/Range/Range_Time.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b09a2c6d940160f9672194a9a79f3294b2ebff4",
+      "size": 39560,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/0b09a2c6d940160f9672194a9a79f3294b2ebff4"
+    },
+    {
+      "path": "SPSS-Analysis/Retrieve",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f45072bfae83eac22d9e40602111d481af36d30c",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/f45072bfae83eac22d9e40602111d481af36d30c"
+    },
+    {
+      "path": "SPSS-Analysis/Retrieve/Retrieve_Accuracy.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7b6f10fbcf2b5ef2e5a5a600178efe43228c892",
+      "size": 115595,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/e7b6f10fbcf2b5ef2e5a5a600178efe43228c892"
+    },
+    {
+      "path": "SPSS-Analysis/Retrieve/Retrieve_Accuracy.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec67267af72947124872f003aeec97c550802699",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/ec67267af72947124872f003aeec97c550802699"
+    },
+    {
+      "path": "SPSS-Analysis/Retrieve/Retrieve_Accuracy.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd2e5117618294260048ee8a2ab660cc5f767fce",
+      "size": 32644,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/cd2e5117618294260048ee8a2ab660cc5f767fce"
+    },
+    {
+      "path": "SPSS-Analysis/Retrieve/Retrieve_Ranking.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ef3809b2fb6fb909b335dcd560eb5dbfe2ed494",
+      "size": 113368,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/1ef3809b2fb6fb909b335dcd560eb5dbfe2ed494"
+    },
+    {
+      "path": "SPSS-Analysis/Retrieve/Retrieve_Ranking.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12307057586b97b89e7f40b0d580aee4f754b862",
+      "size": 3937,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/12307057586b97b89e7f40b0d580aee4f754b862"
+    },
+    {
+      "path": "SPSS-Analysis/Retrieve/Retrieve_Ranking.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6fa27c7771de0bf58427eca6adde29c2086875b",
+      "size": 32375,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/d6fa27c7771de0bf58427eca6adde29c2086875b"
+    },
+    {
+      "path": "SPSS-Analysis/Retrieve/Retrieve_Time.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65501a6e099fe4567ebf14b109ebd830244ce417",
+      "size": 113358,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/65501a6e099fe4567ebf14b109ebd830244ce417"
+    },
+    {
+      "path": "SPSS-Analysis/Retrieve/Retrieve_Time.sav",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77446df28346e56e1b287ef5da91c46397428f33",
+      "size": 8137,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/77446df28346e56e1b287ef5da91c46397428f33"
+    },
+    {
+      "path": "SPSS-Analysis/Retrieve/Retrieve_Time.spv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6145780791da6495e8192b884c247b5db9952681",
+      "size": 39648,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/6145780791da6495e8192b884c247b5db9952681"
+    },
+    {
+      "path": "Sample Task Screenshot",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "abfc4feda906d97319257b36eef467b3e75462ea",
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/trees/abfc4feda906d97319257b36eef467b3e75462ea"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.24.20.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abe49e39210a8f70a7c0e8218cc213da0bd56bd8",
+      "size": 117502,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/abe49e39210a8f70a7c0e8218cc213da0bd56bd8"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.24.53.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ce181e759126528810b576e870a95f9de9bfe81",
+      "size": 75741,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/1ce181e759126528810b576e870a95f9de9bfe81"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.25.24.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c378ce7bdc2362e1eed2e651492f58b0474926c",
+      "size": 72666,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/9c378ce7bdc2362e1eed2e651492f58b0474926c"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.25.51.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5460ee6ddc286b91ee329c3289a1cf513081a43",
+      "size": 87543,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/c5460ee6ddc286b91ee329c3289a1cf513081a43"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.26.39.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf886fdc7f3b1097043813320b8ce4ea1581ed04",
+      "size": 60496,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/cf886fdc7f3b1097043813320b8ce4ea1581ed04"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.26.50.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7554c7df0eddf61e723414d2126534b019a99901",
+      "size": 80900,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/7554c7df0eddf61e723414d2126534b019a99901"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.27.13.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5dbe1a93ba6c00e516ed634a418f18582da6dd9a",
+      "size": 89100,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/5dbe1a93ba6c00e516ed634a418f18582da6dd9a"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.27.53.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e5295bd55e81b9618ac49f5e48b9aff0c0330d5",
+      "size": 60014,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/5e5295bd55e81b9618ac49f5e48b9aff0c0330d5"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.28.09.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2319eb8b7b9a9085a4a28da4dcd4726bac89179",
+      "size": 69476,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/a2319eb8b7b9a9085a4a28da4dcd4726bac89179"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.28.24.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8012ce3b56dc02ab498646a0f86526689495aae",
+      "size": 93031,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/e8012ce3b56dc02ab498646a0f86526689495aae"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.28.48.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b320f1f85389157b3d3f18b26cdfdbed9aa5791",
+      "size": 77744,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/3b320f1f85389157b3d3f18b26cdfdbed9aa5791"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.29.07.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20a0b896d28103a12af7d8887b44f888a062186a",
+      "size": 94292,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/20a0b896d28103a12af7d8887b44f888a062186a"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.29.30.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdd13705556a35ecbc3a389d2ff3dc4a671be0e7",
+      "size": 72291,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/fdd13705556a35ecbc3a389d2ff3dc4a671be0e7"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.30.11.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52b5964e5389618c6abca05b68453d3616326c32",
+      "size": 65815,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/52b5964e5389618c6abca05b68453d3616326c32"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.30.21.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9da370a499903a62525ed4460c0e5d34af6764bd",
+      "size": 79909,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/9da370a499903a62525ed4460c0e5d34af6764bd"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.30.36.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "889be9433ad925c1f9b7e8a4d07f55a703dc3f03",
+      "size": 56618,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/889be9433ad925c1f9b7e8a4d07f55a703dc3f03"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.31.00.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4403444651ed1603af5354b0576f98b96d951dc5",
+      "size": 72668,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/4403444651ed1603af5354b0576f98b96d951dc5"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.31.18.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d94fb162df55b3ce4d79b4e54943114527cfec8",
+      "size": 58172,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/1d94fb162df55b3ce4d79b4e54943114527cfec8"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.32.04.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98f7d3817c231e0133afef7cbfe9d93b17d3bacf",
+      "size": 90207,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/98f7d3817c231e0133afef7cbfe9d93b17d3bacf"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.32.46.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0526f9f28c1474ac51684f6cc8f75999d845d51d",
+      "size": 54097,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/0526f9f28c1474ac51684f6cc8f75999d845d51d"
+    },
+    {
+      "path": "Sample Task Screenshot/Screenshot 2017-11-08 11.32.57.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aef36f47bcba682c486dad88835b4d33c357690e",
+      "size": 73536,
+      "url": "https://api.github.com/repos/gtvalab/ChartsEffectiveness/git/blobs/aef36f47bcba682c486dad88835b4d33c357690e"
+    }
+  ],
+  "truncated": false
+}

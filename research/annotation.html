@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>ContextViz 独立标注 @@PERSON@@</title>
+<style>body{max-width:790px;margin:5vh auto;background:#f1f6f9;color:#133049;font:16px/1.8 sans-serif}main{background:white;padding:26px;border-radius:16px}button,select{border:1px solid #bad7d0;color:#075e55;background:#f2fcf9;padding:10px;border-radius:8px;font-size:15px;cursor:pointer}label{display:inline-block;padding:7px}progress{width:100%;accent-color:teal}section{margin:12px 0}summary{cursor:pointer}strong{color:teal}</style>
+<main><strong>ContextViz / 独立标注 · @@PERSON@@</strong>　<span id="statusText"></span><progress max="288"></progress>
+<details open><summary>判断规则</summary>只看当前发言，独立判断主要诉求。按先后执行选流程，横向差异选比较，有序变化选趋势，回顾历史选上下文，概念说明选解释。明确报告材料不全时优先选缺失。模糊处选不确定。图型按信息补全后的可接受表达选择，可多选。充分性只判断当前文字实际提供的数据。存在分支、多组或跨轮依赖时选复杂。无需绘图且不涉及数据时选不适用。</details>
+<h2 id="text"></h2><div id="fields"></div>
+<button id="prev">上一条</button> <button id="save">保存并继续</button> <button id="skip">下一个未标</button> <button id="export">导出进度</button> <button id="resume">恢复进度</button><input type="file" hidden id="file">
+<p>保存在当前浏览器，交卷前请导出 JSON。请勿与他人讨论答案或使用生成模型代填。</p></main>
+<script>
+const reviewer='@@PERSON@@',items=@@ITEMS@@,key='cv-review-v1-'+reviewer,$=x=>document.getElementById(x)
+let answers=JSON.parse(localStorage.getItem(key)||'{}'),i=0
+function show(){
+ let [k,t]=items[i],a=answers[k]||{},n=Object.keys(answers).length
+ $('statusText').textContent='第 '+(i+1)+' 条　已完成 '+n+' / '+items.length;document.querySelector('progress').value=n;$('text').textContent=t;$('fields').replaceChildren()
+ for(let [name,title,options] of [['label','主场景','流程 比较 趋势 上下文 解释 缺失 不确定'],['complexity','复杂度','简单 复杂 不确定'],['data','充分性','齐全 不足 不适用 不确定'],['charts','可接受图型','流程图 柱状图 折线图 上下文图 无需配图 待补充']]){
+  let s=document.createElement('section');s.append(title+'　')
+  for(let v of options.split(' ')){
+   let l=document.createElement('label'),r=document.createElement('input');r.name=name;r.value=v;r.type=name==='charts'?'checkbox':'radio';r.checked=name==='charts'?!!a[name]?.includes(v):a[name]===v;l.append(r,v);s.append(l)
+  }
+  $('fields').append(s)
+ }
+}
+function next(){let j=items.findIndex(([k],z)=>z>i&&!answers[k]);if(j<0)j=items.findIndex(([k])=>!answers[k]);if(j>=0)i=j;show()}
+$('save').onclick=()=>{
+ let a={charts:[]};for(let r of document.querySelectorAll('input:checked'))if(r.name==='charts')a.charts.push(r.value);else a[r.name]=r.value
+ if(!a.label||!a.data||!a.complexity||!a.charts.length)return alert('请完成四项判断')
+ answers[items[i][0]]=a;localStorage.setItem(key,JSON.stringify(answers));next()
+}
+$('prev').onclick=()=>{i=Math.max(0,i-1);show()};$('skip').onclick=next
+$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({reviewer,answers})]));a.download=reviewer+'.json';a.click()}
+$('resume').onclick=()=>$('file').click()
+$('file').onchange=async()=>{let a=JSON.parse(await $('file').files[0].text());if(a.reviewer!==reviewer)return alert('标注人不匹配');answers=a.answers;show()}
+show()</script></html>

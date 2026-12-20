@@ -1,0 +1,8 @@
+{
+ "manifest_version":3,
+ "name":"ContextViz · 导入当前对话",
+ "version":"1.0.0",
+ "permissions":["activeTab","scripting"],
+ "host_permissions":["http://127.0.0.1:8765/*"],
+ "action":{"default_popup":"popup.html"}
+}

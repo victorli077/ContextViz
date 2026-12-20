@@ -1,0 +1,304 @@
+{
+  "project": "长对话样例",
+  "query": "最初目标 有效约束 实验结果",
+  "method": "BM25中文二元字符与英文词检索，无模型",
+  "current_goals": [
+    {
+      "id": "n_4e337a4e00b403b8dfe8f0569928c421",
+      "kind": "goal",
+      "title": "可续聊的长对话实验地图",
+      "status": "active",
+      "branch": "main",
+      "source_id": "m_0a04fb28d5273ff4aa92056be5df8469",
+      "scope": null,
+      "scope_thread_id": null,
+      "scope_turn_id": null,
+      "quote": "把目标「长对话目标地图」改为「可续聊的长对话实验地图」"
+    }
+  ],
+  "effective_constraints": [
+    {
+      "id": "n_0b5b72412d277dc2e745c01dcbe1d4ad",
+      "kind": "constraint",
+      "title": "测试集仅用于最终评估，模型选择使用验证集",
+      "status": "active",
+      "branch": "main",
+      "source_id": "m_78519de34754779e193a1cdd2f43d938",
+      "scope": "project",
+      "scope_thread_id": null,
+      "scope_turn_id": null,
+      "quote": "项目要求：测试集仅用于最终评估，模型选择使用验证集"
+    },
+    {
+      "id": "n_18b639aa9b207ef68b145bceb71daf65",
+      "kind": "constraint",
+      "title": "所有运行记录数据版本和随机种子",
+      "status": "active",
+      "branch": "main",
+      "source_id": "m_d2401b6dbf4d4784aef7e01e0c9dd43c",
+      "scope": "project",
+      "scope_thread_id": null,
+      "scope_turn_id": null,
+      "quote": "项目要求：所有运行记录数据版本和随机种子"
+    }
+  ],
+  "matched_records": [
+    {
+      "id": "n_aec3f9e4c7d708f9cf8d109bfbdd3d5c",
+      "kind": "goal",
+      "title": "长对话目标地图",
+      "status": "superseded",
+      "branch": "main",
+      "source_id": "m_0a04fb28d5273ff4aa92056be5df8469",
+      "scope": null,
+      "scope_thread_id": null,
+      "scope_turn_id": null,
+      "quote": "把目标「长对话目标地图」改为「可续聊的长对话实验地图」"
+    },
+    {
+      "id": "n_dab17bade59f80b021b053c6596d743c",
+      "kind": "experiment",
+      "title": "实验 E01",
+      "status": "reported_done",
+      "branch": "main",
+      "source_id": "m_970ae1ae9fc42d7158ca63806e3fc889",
+      "scope": null,
+      "scope_thread_id": null,
+      "scope_turn_id": null,
+      "details": {
+        "run_id": "E01",
+        "metrics": {
+          "macro_f1": {
+            "value": 0.81,
+            "unit": "ratio",
+            "direction": "max"
+          }
+        },
+        "config": {
+          "seed": "42"
+        },
+        "field_sources": {
+          "model": "m_970ae1ae9fc42d7158ca63806e3fc889",
+          "dataset": "m_970ae1ae9fc42d7158ca63806e3fc889",
+          "dataset_version": "m_970ae1ae9fc42d7158ca63806e3fc889",
+          "split": "m_970ae1ae9fc42d7158ca63806e3fc889",
+          "protocol": "m_970ae1ae9fc42d7158ca63806e3fc889",
+          "metrics.macro_f1": "m_970ae1ae9fc42d7158ca63806e3fc889",
+          "config.seed": "m_970ae1ae9fc42d7158ca63806e3fc889"
+        },
+        "model": "BERT",
+        "dataset": "DialogueSet",
+        "dataset_version": "v1",
+        "split": "validation",
+        "protocol": "固定划分单次运行"
+      },
+      "quote": "实验 E01 已完成，模型=BERT，数据集=DialogueSet，版本=v1，划分=validation，协议=固定划分单次运行，macro-F1=0.81，seed=42"
+    },
+    {
+      "id": "n_8664c1bf3f50fff3f4f95ff162cad8c1",
+      "kind": "experiment",
+      "title": "实验 E02",
+      "status": "reported_done",
+      "branch": "main",
+      "source_id": "m_0dedea92d119bf36d029b04e66c8956a",
+      "scope": null,
+      "scope_thread_id": null,
+      "scope_turn_id": null,
+      "details": {
+        "run_id": "E02",
+        "metrics": {
+          "macro_f1": {
+            "value": 0.83,
+            "unit": "ratio",
+            "direction": "max"
+          }
+        },
+        "config": {
+          "seed": "42"
+        },
+        "field_sources": {
+          "model": "m_5e7c2492cf0dd7eb75c7aad83cbc5eaa",
+          "dataset": "m_5e7c2492cf0dd7eb75c7aad83cbc5eaa",
+          "dataset_version": "m_5e7c2492cf0dd7eb75c7aad83cbc5eaa",
+          "split": "m_5e7c2492cf0dd7eb75c7aad83cbc5eaa",
+          "protocol": "m_5e7c2492cf0dd7eb75c7aad83cbc5eaa",
+          "config.seed": "m_5e7c2492cf0dd7eb75c7aad83cbc5eaa",
+          "metrics.macro_f1": "m_0dedea92d119bf36d029b04e66c8956a"
+        },
+        "model": "MacBERT",
+        "dataset": "DialogueSet",
+        "dataset_version": "v1",
+        "split": "validation",
+        "protocol": "固定划分单次运行"
+      },
+      "quote": "更正实验 E02：macro-F1=0.83"
+    },
+    {
+      "id": "n_97442fb27b24bd5010f8ee3242e92c12",
+      "kind": "experiment",
+      "title": "实验 E03",
+      "status": "reported_done",
+      "branch": "main",
+      "source_id": "m_493a3e444d1e2171714728d43fcd2b12",
+      "scope": null,
+      "scope_thread_id": null,
+      "scope_turn_id": null,
+      "details": {
+        "run_id": "E03",
+        "metrics": {
+          "macro_f1": {
+            "value": 0.93,
+            "unit": "ratio",
+            "direction": "max"
+          }
+        },
+        "config": {
+          "seed": "42"
+        },
+        "field_sources": {
+          "model": "m_493a3e444d1e2171714728d43fcd2b12",
+          "dataset": "m_493a3e444d1e2171714728d43fcd2b12",
+          "dataset_version": "m_493a3e444d1e2171714728d43fcd2b12",
+          "split": "m_493a3e444d1e2171714728d43fcd2b12",
+          "protocol": "m_493a3e444d1e2171714728d43fcd2b12",
+          "metrics.macro_f1": "m_493a3e444d1e2171714728d43fcd2b12",
+          "config.seed": "m_493a3e444d1e2171714728d43fcd2b12"
+        },
+        "model": "MacBERT",
+        "dataset": "DialogueSet",
+        "dataset_version": "v2",
+        "split": "test",
+        "protocol": "固定划分单次运行"
+      },
+      "quote": "实验 E03 已完成，模型=MacBERT，数据集=DialogueSet，版本=v2，划分=test，协议=固定划分单次运行，macro-F1=0.93，seed=42"
+    },
+    {
+      "id": "n_a5f51e8fcc8c3ea17b45f5f69fd532e7",
+      "kind": "experiment",
+      "title": "实验 E04",
+      "status": "proposed",
+      "branch": "main",
+      "source_id": "m_c4eee4a01aa059a1165bbb5823b7332d",
+      "scope": null,
+      "scope_thread_id": null,
+      "scope_turn_id": null,
+      "details": {
+        "run_id": "E04",
+        "metrics": {},
+        "config": {},
+        "field_sources": {
+          "model": "m_c4eee4a01aa059a1165bbb5823b7332d"
+        },
+        "model": "LargeModel"
+      },
+      "quote": "实验 E04 建议运行，模型=LargeModel，预期macro-F1=0.99"
+    }
+  ],
+  "evidence": [
+    {
+      "source_id": "m_3e200bbe75e63a6578d340b9711f3dad",
+      "thread_id": "00000000-0000-4000-0003-000000000001",
+      "item_id": "6966176ee4157a99dcc07ea2-1",
+      "role": "user",
+      "start": 0,
+      "end": 43,
+      "text": "经过前面的讨论，我们现在的核心目标、仍然有效的要求，以及验证集上表现最好的实验是什么？",
+      "score": 22.8251,
+      "interpretation": "历史原文证据，适用状态需结合当前记录核对"
+    },
+    {
+      "source_id": "m_0a04fb28d5273ff4aa92056be5df8469",
+      "thread_id": "00000000-0000-4000-0003-000000000001",
+      "item_id": "b9f029f94e89fe987f876ac3-1",
+      "role": "user",
+      "start": 0,
+      "end": 28,
+      "text": "把目标「长对话目标地图」改为「可续聊的长对话实验地图」。",
+      "score": 19.3613,
+      "interpretation": "历史原文证据，适用状态需结合当前记录核对"
+    },
+    {
+      "source_id": "m_0dedea92d119bf36d029b04e66c8956a",
+      "thread_id": "00000000-0000-4000-0003-000000000001",
+      "item_id": "1692461cd9457ca70372995e-1",
+      "role": "assistant",
+      "start": 0,
+      "end": 23,
+      "text": "更正实验 E02：macro-F1=0.83。",
+      "score": 12.2257,
+      "interpretation": "历史原文证据，适用状态需结合当前记录核对"
+    },
+    {
+      "source_id": "m_11874a7222c4afaa44d393e0c87303ce",
+      "thread_id": "00000000-0000-4000-0003-000000000001",
+      "item_id": "4c62c51f9c83381e97d85b61-1",
+      "role": "assistant",
+      "start": 0,
+      "end": 25,
+      "text": "实验 E02 已完成，macro-F1=0.85。",
+      "score": 12.2257,
+      "interpretation": "历史原文证据，适用状态需结合当前记录核对"
+    },
+    {
+      "source_id": "m_c4eee4a01aa059a1165bbb5823b7332d",
+      "thread_id": "00000000-0000-4000-0003-000000000001",
+      "item_id": "a304a734de7c367b8521031e-1",
+      "role": "assistant",
+      "start": 0,
+      "end": 42,
+      "text": "实验 E04 建议运行，模型=LargeModel，预期macro-F1=0.99。",
+      "score": 11.7871,
+      "interpretation": "历史原文证据，适用状态需结合当前记录核对"
+    }
+  ],
+  "experiment_comparisons": {
+    "groups": [
+      {
+        "branch": "main",
+        "dataset": "DialogueSet",
+        "dataset_version": "v1",
+        "split": "validation",
+        "protocol": "固定划分单次运行",
+        "metric": "macro_f1",
+        "unit": "ratio",
+        "direction": "max",
+        "runs": [
+          {
+            "node_id": "n_8664c1bf3f50fff3f4f95ff162cad8c1",
+            "run_id": "E02",
+            "value": 0.83
+          },
+          {
+            "node_id": "n_dab17bade59f80b021b053c6596d743c",
+            "run_id": "E01",
+            "value": 0.81
+          }
+        ],
+        "best_run_ids": [
+          "E02"
+        ]
+      },
+      {
+        "branch": "main",
+        "dataset": "DialogueSet",
+        "dataset_version": "v2",
+        "split": "test",
+        "protocol": "固定划分单次运行",
+        "metric": "macro_f1",
+        "unit": "ratio",
+        "direction": "max",
+        "runs": [
+          {
+            "node_id": "n_97442fb27b24bd5010f8ee3242e92c12",
+            "run_id": "E03",
+            "value": 0.93
+          }
+        ],
+        "best_run_ids": [
+          "E03"
+        ]
+      }
+    ],
+    "incomplete": []
+  }
+}

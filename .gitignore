@@ -1,0 +1,36 @@
+# Python environments and generated files
+.runtime/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Credentials and local application data
+.env
+.env.*
+!.env.example
+.context-map/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Locally generated model downloads and benchmark outputs
+research/pretrained/
+research/new_run/
+research/macbert/model.safetensors
+research/preferences.csv
+research/盲标/*.json
+research/study-*.json
+
+# Private exports and local browser-test artifacts
+*.private.*
+preview.png
+context-flow.png
+repair.png
+.tmp-tests/
+.tmp-probe
+
