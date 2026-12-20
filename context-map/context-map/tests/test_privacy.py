@@ -21,9 +21,10 @@ class SharingTests(unittest.TestCase):
         self.db = self.root / "state.sqlite3"
         self.project = "陈某的项目 owner@example.com"
         self.thread = "317e5404-f253-4a2c-a011-32d51776a077"
+        self.fake_api_key = "sk-" + "FAKE_SECRET_123456789"
         self.messages = [
             {"id": "1", "role": "user", "text": "项目目标是联系 owner@example.com 和 13800138000。\n项目要求：password=FAKE_PASSWORD_123 保存在本地。"},
-            {"id": "2", "role": "user", "text": "分支「陈某」：下一步：检查 sk-FAKE_SECRET_123456789 和 D:\\Private\\notes.txt。"},
+            {"id": "2", "role": "user", "text": f"分支「陈某」：下一步：检查 {self.fake_api_key} 和 D:\\Private\\notes.txt。"},
             {"id": "3", "role": "user", "text": "旁支闲聊 RAW_MESSAGE_ONLY_SENTINEL。"},
             {"id": "4", "role": "user", "text": "下一步：OLD_HISTORY_ONLY_SENTINEL。"},
             {"id": "5", "role": "user", "text": "撤回任务「OLD_HISTORY_ONLY_SENTINEL」。"},
@@ -35,7 +36,7 @@ class SharingTests(unittest.TestCase):
         html = render_map(self.view, redact_literals=["陈某"])
         md = render_handoff(self.view, redact_literals=["陈某"])
         for artifact in (html, md):
-            for secret in ("owner@example.com", "13800138000", "FAKE_PASSWORD_123", "sk-FAKE_SECRET_123456789",
+            for secret in ("owner@example.com", "13800138000", "FAKE_PASSWORD_123", self.fake_api_key,
                            "D:\\Private", "RAW_MESSAGE_ONLY_SENTINEL", "OLD_HISTORY_ONLY_SENTINEL", self.thread, "陈某"):
                 self.assertNotIn(secret, artifact)
             for node in self.view["nodes"]:
